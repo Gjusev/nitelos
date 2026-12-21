@@ -19,7 +19,7 @@ decision or a notice, not just recording.
 | annotated-types | 0.8.0 | MIT | github.com/annotated-types/annotated-types | |
 | typing-extensions | 4.16.0 | PSF-2.0 | github.com/python/typing_extensions | |
 | typing-inspection | 0.4.4 | MIT | github.com/pydantic/typing-inspection | |
-| pillow | 12.3.0 | MIT-CMU | github.com/python-pillow/Pillow | **Release action**: the wheel bundles compiled image libraries (libjpeg-turbo, libwebp, libtiff, zlib, libimagequant, raqm/harfbuzz/fribidi variants per platform). MIT-CMU covers the Pillow code; carry the wheel's bundled-library notice text into NOTICE at release if the wheels embed non-MIT components (verify via `unzip -l` + the wheel's LICENSE block per platform built). |
+| pillow | 13.0.0 | MIT-CMU | github.com/python-pillow/Pillow | **Release action**: the wheel bundles compiled image libraries (libjpeg-turbo, libwebp, libtiff, zlib, libimagequant, raqm/harfbuzz/fribidi variants per platform). MIT-CMU covers the Pillow code; carry the wheel's bundled-library notice text into NOTICE at release if the wheels embed non-MIT components (verify via `unzip -l` + the wheel's LICENSE block per platform built). |
 
 ## Optional extra `eval` — `pip install 'nitelos[eval]'`
 

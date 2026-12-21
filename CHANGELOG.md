@@ -6,7 +6,7 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-11-11
+## [0.3.0] - 2026-12-21
 
 ### Added
 
@@ -45,6 +45,10 @@ follows [Semantic Versioning](https://semver.org/).
 
 - Version bumped 0.2.0rc1 → 0.3.0 (minor). Dependency/license inventory gained
   sections for the new `hooks` (PyYAML) and `langfuse` (SDK v5 line) extras.
+- Pillow requirement raised from `>=12.3.0,<13` to `>=13.0.0,<14`. The release
+  audit (`pip-audit` over the locked core and eval dependencies) reported known
+  vulnerabilities in Pillow 12.3.0, among them high-severity ones in JPEG and PNG
+  decoding, the path nitelos uses for image evidence; Pillow 13.0.0 fixes them.
 
 ### Research basis
 
@@ -110,5 +114,7 @@ integration branches.
 
 - Evaluation results, with every denominator, are in [reports/v0.1/SUMMARY.md](reports/v0.1/SUMMARY.md): the deterministic path conformed on 120 of 120 authored synthetic cases; the experimental visual backend over-claims (decisive accuracy 26 of 38 in each split; unsafe acceptance 7 of 18 in each split). Final-test labels were audited by two independent AI reviewers plus adjudication; no human annotation audit was performed (ADR-013). No claim is made about real-world performance.
 
-[Unreleased]: https://github.com/Gjusev/nitelos/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Gjusev/nitelos/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Gjusev/nitelos/compare/v0.2.0rc1...v0.3.0
+[0.2.0rc1]: https://github.com/Gjusev/nitelos/compare/v0.1.0...v0.2.0rc1
 [0.1.0]: https://github.com/Gjusev/nitelos/releases/tag/v0.1.0

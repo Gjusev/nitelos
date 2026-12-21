@@ -16,8 +16,10 @@ below is the bootstrap and is refreshed at each release from the frozen lock.
 - annotated-types 0.8.0 — MIT
 - typing-extensions 4.16.0 — PSF-2.0
 - typing-inspection 0.4.4 — MIT
-- pillow 12.3.0 — MIT-CMU (review the wheel's bundled image-library notices:
-  libjpeg-turzbo/libwebp/zlib/libtiff components and their attributions)
+- pillow 13.0.0 — MIT-CMU. The Pillow wheel ships its own LICENSE with the
+  notices of the libraries it bundles (reviewed for the 13.0.0 wheel:
+  libjpeg-turbo, libwebp, libtiff, libpng, zlib, LittleCMS, FreeType, libavif,
+  dav1d, HarfBuzz, OpenJPEG, Brotli, xz)
 
 == Optional extra: eval (not installed by default) ==
 
