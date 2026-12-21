@@ -65,16 +65,18 @@ statistics, and `nitelos[local]` adds the experimental local visual backend
 (CPU, validated on Linux). Working from a checkout: `uv sync`. Details in
 [docs/installation.md](docs/installation.md).
 
-Status: alpha (v0.1.0). Requests carry `schema_version: "1"`; expect the Python
-API to change before 1.0. v0.1 code keeps working on the v0.2 line: the public
-request/result contract is unchanged (see the migration notes in
+Status: alpha (v0.3.0). Requests carry `schema_version: "1"`; expect the Python
+API to change before 1.0. v0.1 code keeps working on the v0.2 and v0.3 lines: the
+public request/result contract is unchanged (see the migration notes in
 [CHANGELOG.md](CHANGELOG.md)).
 
-## Integrations (v0.2, unreleased)
+## Integrations (v0.2 and v0.3)
 
 Verify outcomes where your agents already run. Every integration follows the
 same rule: the truth comes from host-collected evidence, never from the
-agent's claim.
+agent's claim. The tests are offline and run against recorded fixtures. For
+the Codex and OpenCode hook adapters and for Langfuse reporting, verification
+against a live release is still pending (see [NOTES.md](NOTES.md)).
 
 | Integration | What it does | Guide |
 |---|---|---|
