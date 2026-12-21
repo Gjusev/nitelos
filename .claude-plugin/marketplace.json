@@ -1,0 +1,17 @@
+{
+  "name": "Gjusev",
+  "owner": {"name": "Nitelos contributors", "url": "https://github.com/Gjusev/nitelos"},
+  "description": "Plugins by the Nitelos contributors. nitelos verifies the outcome of an agent's run, not the attempt.",
+  "plugins": [
+    {
+      "name": "nitelos",
+      "source": "./plugin",
+      "description": "Verify the outcome, not the attempt: check the agent's stop claim against collected evidence (JUnit test reports, git state).",
+      "category": "testing",
+      "tags": ["verification", "ai-agents", "testing", "junit", "git"],
+      "homepage": "https://github.com/Gjusev/nitelos",
+      "license": "Apache-2.0",
+      "displayName": "Nitelos"
+    }
+  ]
+}
