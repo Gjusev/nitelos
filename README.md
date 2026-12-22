@@ -1,4 +1,4 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/nitelos-wordmark-dark.svg"><img src="docs/assets/brand/nitelos-wordmark-light.svg" alt="Nitelos" width="340"></picture></h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/brand/nitelos-wordmark-dark.svg"><img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/brand/nitelos-wordmark-light.svg" alt="Nitelos" width="340"></picture></h1>
 
 <p align="center"><strong>Verify the outcome, not the attempt.</strong></p>
 
@@ -107,7 +107,7 @@ R-1043 supported
 ```
 
 Add `R-1042` to the `INSERT` and it prints `success`. The example
-with all three answers, including a database that cannot be read, is [examples/sqlite_missing_refund.py](examples/sqlite_missing_refund.py).
+with all three answers, including a database that cannot be read, is [examples/sqlite_missing_refund.py](https://github.com/Gjusev/nitelos/blob/integration/v0.1/examples/sqlite_missing_refund.py).
 
 ## How it works
 
@@ -134,23 +134,23 @@ does not click, retry or repair, and your code decides what happens next.
 `execution_status` answers a different question: did the check itself run? If it
 is not `ok`, `decision` is `None`, so a broken check never looks like a failed
 outcome. All codes are in
-[docs/errors-and-abstention.md](docs/errors-and-abstention.md).
+[docs/errors-and-abstention.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/errors-and-abstention.md).
 
 ## Use it where you work
 
 | You have | Use | Guide |
 |---|---|---|
-| Records in SQLite, a JSON API, a GitHub pull request, JUnit reports or a git repository | Collectors | [docs/collectors.md](docs/collectors.md) |
-| Claude Code | A plugin that stops Claude from finishing while your tests fail | [docs/claude-code.md](docs/claude-code.md) |
-| Codex or OpenCode | Hook adapters (tested offline, not yet against live releases) | [docs/hooks.md](docs/hooks.md) |
-| An MCP client | `uvx --with mcp==2.3.0 nitelos mcp` | [docs/mcp.md](docs/mcp.md) |
-| Playwright | Page state and a screenshot as evidence | [docs/collectors.md](docs/collectors.md) |
-| LangGraph | A graph node that routes on the decision | [docs/langgraph.md](docs/langgraph.md) |
-| Inspect AI or DeepEval | A scorer or a metric | [docs/inspect.md](docs/inspect.md), [docs/deepeval.md](docs/deepeval.md) |
-| OpenTelemetry or Langfuse | A span or a score per verdict (Langfuse not yet tested live) | [docs/opentelemetry.md](docs/opentelemetry.md), [docs/langfuse.md](docs/langfuse.md) |
+| Records in SQLite, a JSON API, a GitHub pull request, JUnit reports or a git repository | Collectors | [docs/collectors.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/collectors.md) |
+| Claude Code | A plugin that stops Claude from finishing while your tests fail | [docs/claude-code.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/claude-code.md) |
+| Codex or OpenCode | Hook adapters (tested offline, not yet against live releases) | [docs/hooks.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/hooks.md) |
+| An MCP client | `uvx --with mcp==2.3.0 nitelos mcp` | [docs/mcp.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/mcp.md) |
+| Playwright | Page state and a screenshot as evidence | [docs/collectors.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/collectors.md) |
+| LangGraph | A graph node that routes on the decision | [docs/langgraph.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/langgraph.md) |
+| Inspect AI or DeepEval | A scorer or a metric | [docs/inspect.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/inspect.md), [docs/deepeval.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/deepeval.md) |
+| OpenTelemetry or Langfuse | A span or a score per verdict (Langfuse not yet tested live) | [docs/opentelemetry.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/opentelemetry.md), [docs/langfuse.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/langfuse.md) |
 
 Anything else that produces JSON works too: see
-[docs/quickstart.md](docs/quickstart.md).
+[docs/quickstart.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/quickstart.md).
 
 ## What it does not do
 
@@ -161,11 +161,11 @@ Anything else that produces JSON works too: see
   the source or use an idempotency key before you retry.
 - A matching record does not prove which run wrote it.
 - A digest shows that evidence did not change after capture. It does not show that
-  the capture was honest. See [docs/evidence-limits.md](docs/evidence-limits.md).
+  the capture was honest. See [docs/evidence-limits.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/evidence-limits.md).
 - Judging screenshots with a local model is experimental and off by default. In our
   benchmark it claimed success too often, so do not rely on it.
 
-**Status: alpha (v0.4.0).** The Python API may change before 1.0. The request and
+**Status: alpha (v0.5.0).** The Python API may change before 1.0. The request and
 result format (`schema_version: "1"`) has not changed since v0.1.
 
 ## Evaluation status
@@ -182,7 +182,7 @@ over-claim of `success` (false-rejection rate 0.0). Separately, it answered
 `success` on 7 of the 18 cases whose evidence was insufficient or
 contradictory.
 Every figure, with its denominator, is in
-[reports/v0.1/SUMMARY.md](reports/v0.1/SUMMARY.md).
+[reports/v0.1/SUMMARY.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/reports/v0.1/SUMMARY.md).
 
 Final-test labels were audited by two independent AI reviewers plus
 adjudication; no human annotation audit was performed. The benchmark is
@@ -192,15 +192,15 @@ synthetic, so these results make no claim about real-world performance.
 
 | I want to | Read |
 |---|---|
-| install an extra or work from source | [docs/installation.md](docs/installation.md) |
-| check any JSON evidence, step by step | [docs/quickstart.md](docs/quickstart.md) |
-| write good criteria | [docs/success-criteria.md](docs/success-criteria.md) |
-| collect evidence from my own runner | [docs/recipes/caller-collection.md](docs/recipes/caller-collection.md) |
-| compare it with other tools | [docs/comparison.md](docs/comparison.md) |
-| review security and privacy | [docs/security-privacy.md](docs/security-privacy.md) |
-| see everything | [docs/README.md](docs/README.md) |
+| install an extra or work from source | [docs/installation.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/installation.md) |
+| check any JSON evidence, step by step | [docs/quickstart.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/quickstart.md) |
+| write good criteria | [docs/success-criteria.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/success-criteria.md) |
+| collect evidence from my own runner | [docs/recipes/caller-collection.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/recipes/caller-collection.md) |
+| compare it with other tools | [docs/comparison.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/comparison.md) |
+| review security and privacy | [docs/security-privacy.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/security-privacy.md) |
+| see everything | [docs/README.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/README.md) |
 
-[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Apache-2.0](LICENSE)
+[Changelog](https://github.com/Gjusev/nitelos/blob/integration/v0.1/CHANGELOG.md) · [Contributing](https://github.com/Gjusev/nitelos/blob/integration/v0.1/CONTRIBUTING.md) · [Security policy](https://github.com/Gjusev/nitelos/blob/integration/v0.1/SECURITY.md) · [Apache-2.0](https://github.com/Gjusev/nitelos/blob/integration/v0.1/LICENSE)
 
 Found a run that said success and wasn't? [Open an issue](https://github.com/Gjusev/nitelos/issues/new/choose)
 with a synthetic version of it.

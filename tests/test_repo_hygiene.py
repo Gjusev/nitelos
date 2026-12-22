@@ -49,3 +49,13 @@ def test_hyg03_readme_has_no_first_claims_and_names_conformance_denominator() ->
 def test_hyg03b_changelog_has_no_first_claims() -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert not _first_offenders(changelog), _first_offenders(changelog)
+
+
+def test_hyg04_readme_links_work_on_pypi_and_point_to_real_files() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    targets = re.findall(r"\]\(([^)\s]+)\)", readme) + re.findall(r'(?:src|srcset|href)="([^"]+)"', readme)
+    assert not [url for url in targets if not url.startswith("https://")]
+    ours = r"https://(?:github\.com/Gjusev/nitelos/(?:blob|tree)|raw\.githubusercontent\.com/Gjusev/nitelos)/integration/v0\.1/([^#]+)"
+    paths = [match[1] for url in targets if (match := re.match(ours, url))]
+    assert paths
+    assert not [path for path in paths if not (ROOT / path).exists()]

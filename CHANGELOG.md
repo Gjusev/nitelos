@@ -6,6 +6,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - unreleased
+
 ### Added
 
 - SQLite collector: `list_unexpected` names the extra records, up to
@@ -18,6 +20,11 @@ follows [Semantic Versioning](https://semver.org/).
 - README rewritten around one runnable example, with a new silent animation. The
   Langfuse and hook guides moved to `docs/langfuse.md` and `docs/hooks.md`. Links to
   a `main` branch that does not exist are fixed.
+- README links and images are absolute, so they also work on PyPI.
+
+### Security
+
+- CVE-2026-137940 in Pillow 13.0.0: see the audit result noted in 0.3.1.
 
 ## [0.4.0] - 2026-12-22
 
@@ -175,7 +182,8 @@ integration branches.
 
 - Evaluation results, with every denominator, are in [reports/v0.1/SUMMARY.md](reports/v0.1/SUMMARY.md): the deterministic path conformed on 120 of 120 authored synthetic cases; the experimental visual backend over-claims (decisive accuracy 26 of 38 in each split; unsafe acceptance 7 of 18 in each split). Final-test labels were audited by two independent AI reviewers plus adjudication; no human annotation audit was performed (ADR-013). No claim is made about real-world performance.
 
-[Unreleased]: https://github.com/Gjusev/nitelos/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Gjusev/nitelos/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Gjusev/nitelos/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Gjusev/nitelos/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Gjusev/nitelos/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Gjusev/nitelos/compare/v0.2.0rc1...v0.3.0
