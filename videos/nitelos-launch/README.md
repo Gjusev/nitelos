@@ -16,7 +16,8 @@ shown is real ([evidence/](evidence/commands.md)).
 Compositions, all silent 3D loops in the warehouse of `assets/warehouse-scene.js`:
 `story.html` (25.5 s: the customer complains, rewind, the same job with nitelos; top of the
 README), `connect.html` (18 s: what nitelos reads and whom it tells; README "How it works"),
-`warehouse.html` (17 s: only the check). Earlier films: `refund.html` (22 s, the same
+`warehouse.html` (17 s: only the check). `social-preview.html` is the
+still for the repository's social preview, saved as `docs/assets/nitelos-social-preview.png`. Earlier films: `refund.html` (22 s, the same
 story as type), `explainer.html` (28 s: any model, the evidence, the criteria, the
 decision, who it is for; one virtual camera over one world), `workflow.html` (how it
 works in five steps, 24 s), `index.html` (main, 30 s), `demo.html` (60 s), `vertical.html` (30 s),
