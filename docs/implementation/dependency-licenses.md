@@ -66,7 +66,7 @@ The extra installs the OpenTelemetry API only; the host brings its own SDK and e
 
 | Distribution | Version | License | Source | Notes |
 |---|---|---|---|---|
-| opentelemetry-api | 1.45.1 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | pure-Python; added 2026-10-20 (orchestrator, NIT-028 central change) |
+| opentelemetry-api | 1.45.2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | pure-Python; added 2026-10-20 (orchestrator, NIT-028 central change) |
 | typing-extensions | 4.16.0 | PSF-2.0 | github.com/python/typing_extensions | shared with core |
 
 ## Development group (not shipped; distributed in-repo via the lock)
@@ -74,8 +74,8 @@ The extra installs the OpenTelemetry API only; the host brings its own SDK and e
 | Distribution | Version | License |
 |---|---|---|
 | pytest | 9.1.1 | MIT |
-| opentelemetry-sdk | 1.45.1 | Apache-2.0 |
-| opentelemetry-semantic-conventions | 0.66b1 | Apache-2.0 |
+| opentelemetry-sdk | 1.45.2 | Apache-2.0 |
+| opentelemetry-semantic-conventions | 0.66b2 | Apache-2.0 |
 | pytest-asyncio | 1.4.0 | Apache-2.0 |
 | pytest-cov | 7.1.0 | MIT |
 | coverage | 7.16.2 | Apache-2.0 |
@@ -173,10 +173,10 @@ for verification at release. This tree is deliberately NOT in the dev group.
 | nest-asyncio | 1.6.0 | BSD-3 (classifier; verify at release) | github.com/erdewit/nest_asyncio | |
 | ollama | 0.6.3 | MIT | ollama.com | |
 | openai | 3.35.1 | Apache-2.0 | github.com/openai/openai-python | |
-| opentelemetry-exporter-otlp-common | 0.66b1 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
-| opentelemetry-exporter-otlp-proto-common | 1.45.1 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
-| opentelemetry-exporter-otlp-proto-grpc | 1.45.1 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
-| opentelemetry-proto | 1.45.1 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
+| opentelemetry-exporter-otlp-common | 0.66b2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
+| opentelemetry-exporter-otlp-proto-common | 1.45.2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
+| opentelemetry-exporter-otlp-proto-grpc | 1.45.2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
+| opentelemetry-proto | 1.45.2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | |
 | portalocker | 4.4.1 | BSD-3-Clause | github.com/wolph/portalocker/ | |
 | posthog | 3.25.0 | MIT | github.com/posthog/posthog-python | **Release action**: telemetry client in deepeval's tree; see the deepeval row |
 | propcache | 0.5.4 | Apache-2.0 | github.com/aio-libs/propcache | compiled wheel |
@@ -210,6 +210,7 @@ wheels' metadata against the frozen lock. Not in the dev group.
 | jsonschema-specifications | 2025.9.1 | MIT | github.com/python-jsonschema/jsonschema-specifications | |
 | mcp | 2.3.0 | MIT | modelcontextprotocol.io | **Release action**: server framework; telemetry-free per its metadata, re-verify at release |
 | mcp-types | 2.3.0 | MIT | modelcontextprotocol.io | |
+| opentelemetry-api | 1.45.2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | required by mcp; floor set for CVE-2026-126360 |
 | pyjwt | 2.15.1 | MIT | github.com/jpadilla/pyjwt | |
 | python-multipart | 0.0.32 | Apache-2.0 | github.com/Kludex/python-multipart | |
 | pywin32 | 312 | PSF-2.0 | github.com/mhammond/pywin32 | Windows-only compiled wheel |
@@ -326,6 +327,6 @@ distributions already inventoried under other sections are not repeated.
 | Distribution | Version | License | Source | Notes |
 |---|---|---|---|---|
 | langfuse | 5.2.0 | MIT | github.com/langfuse/langfuse-python | SDK v5 line (works against Langfuse server >= 4.59.0); `create_score` unchanged from v4, so the 4.x line works too — re-verify the license of the installed major before release |
-| opentelemetry-exporter-http-transport | 0.66b1 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | SDK transitive dependency |
-| opentelemetry-exporter-otlp-proto-http | 1.45.1 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | SDK transitive dependency |
+| opentelemetry-exporter-http-transport | 0.66b2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | SDK transitive dependency |
+| opentelemetry-exporter-otlp-proto-http | 1.45.2 | Apache-2.0 | github.com/open-telemetry/opentelemetry-python | SDK transitive dependency |
 

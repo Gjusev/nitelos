@@ -32,7 +32,7 @@ local = [
     "num2words>=0.5.14",
 ]
 otel = [
-    "opentelemetry-api>=1.45.1,<2",
+    "opentelemetry-api>=1.45.2,<2",
 ]
 # empty named extras: stdlib-only collectors (ADR-014 finding 4; uniform install command)
 git = []
@@ -54,6 +54,8 @@ deepeval = [
 ]
 mcp = [
     "mcp>=2.0,<3",
+    # transitive of mcp; floor for CVE-2026-126360 (traceparent parsing, reachable from MCP metadata)
+    "opentelemetry-api>=1.45.2,<2",
 ]
 inspect = [
     "inspect-ai>=0.3.282,<0.4",

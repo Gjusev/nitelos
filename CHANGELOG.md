@@ -24,6 +24,9 @@ follows [Semantic Versioning](https://semver.org/).
 
 ### Security
 
+- The `mcp` and `otel` extras require `opentelemetry-api>=1.45.2`, which fixes
+  CVE-2026-126360 (moderate): slow parsing of a crafted `traceparent`, which can
+  arrive in MCP request metadata.
 - The release audit reports CVE-2026-137940 (moderate) in Pillow 13.0.0, published
   2026-12-22 with no fixed release yet. It needs an `ImageMath` division or modulo;
   nitelos never uses `ImageMath`, so the shipped code does not reach it. The Pillow
