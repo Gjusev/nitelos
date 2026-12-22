@@ -223,6 +223,7 @@ criterion can fail on it.
 | `/sqlite/records/A/fields/amount` | the value; only when `count` is 1 | equals the approved value |
 | `/sqlite/unexpected_count` | rows whose key is not in `keys`, null keys included | equals 0 |
 | `/sqlite/row_count` | all rows matching `where` | equals the source count |
+| `/sqlite/unexpected_keys` | which keys are extra; only with `"list_unexpected": true` | for your report, not for a criterion |
 
 A database that cannot be read is `COLLECTOR_UNAVAILABLE` and abstains, so it is
 never confused with an empty table. The file is opened read-only, table and
@@ -230,6 +231,10 @@ column names are checked before use, values are bound parameters, and all querie
 share one read transaction. At most 100 keys and 32 columns. A BLOB in a
 requested column is `COLLECTOR_CONFIG_INVALID`. A key or column whose name matches
 the secret pattern is redacted, so its criterion abstains.
+
+`unexpected_keys` is off by default because keys can be personal data, such as an email
+address. It lists distinct keys up to `limits.max_list_items`; compare its length with
+`unexpected_count` to see whether there are more.
 
 The collector compares against the keys you give it. If that list comes from the
 workflow you are checking, it proves nothing: take it from the source.

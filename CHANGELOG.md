@@ -6,6 +6,13 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- SQLite collector: `list_unexpected` names the extra records, up to
+  `limits.max_list_items`. Off by default because keys can be personal data.
+- Docs: `failure` is not permission to retry, in the README and in
+  `docs/errors-and-abstention.md`.
+
 ### Changed
 
 - README rewritten around one runnable example, with a new silent animation. The

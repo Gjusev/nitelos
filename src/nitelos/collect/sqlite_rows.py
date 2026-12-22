@@ -8,7 +8,9 @@ absence. This collector has read the whole filtered table, so it can say it.
 The observation holds, under ``/sqlite``: ``row_count`` (rows matching
 ``where``), ``unexpected_count`` (matching rows whose key is not in ``keys``,
 null keys included) and ``records/<key>`` with ``count`` and, only when exactly
-one row has that key, ``fields``. All counts and rows come from one read
+one row has that key, ``fields``. With ``list_unexpected`` it also holds
+``unexpected_keys``, the distinct extra keys up to ``limits.max_list_items``. That is
+off by default because keys can be personal data. All counts and rows come from one read
 transaction.
 
 The database is opened read-only. Path, table, columns and keys are HOST
@@ -54,6 +56,7 @@ class SqliteConfig(CollectorConfig):
     keys: tuple[str | int, ...] = Field(min_length=1, max_length=100)
     columns: tuple[str, ...] = Field(default=(), max_length=32)
     where: dict[str, str | int] = Field(default_factory=dict, max_length=8)
+    list_unexpected: bool = False
 
     @model_validator(mode="after")
     def _check_keys(self) -> SqliteConfig:
@@ -95,10 +98,19 @@ def _read(db: sqlite3.Connection, cfg: SqliteConfig) -> dict[str, Any]:
         records[str(wanted)] = record
     marks = ", ".join("?" for _ in cfg.keys)
     (total,) = db.execute(count, scope_values).fetchone()
-    (unexpected,) = db.execute(
-        f"{count} AND ({key} IS NULL OR {key} NOT IN ({marks}))", (*scope_values, *cfg.keys)
-    ).fetchone()
-    return {"sqlite": {"row_count": total, "unexpected_count": unexpected, "records": records}}
+    extra, extra_values = f" AND ({key} IS NULL OR {key} NOT IN ({marks}))", (*scope_values, *cfg.keys)
+    (unexpected,) = db.execute(count + extra, extra_values).fetchone()
+    data: dict[str, Any] = {"row_count": total, "unexpected_count": unexpected, "records": records}
+    if cfg.list_unexpected:
+        rows = db.execute(
+            f"SELECT DISTINCT {key} FROM {table} WHERE 1 = 1{scope}{extra} ORDER BY 1 LIMIT ?",  # noqa: S608
+            (*extra_values, cfg.limits.max_list_items),
+        ).fetchall()
+        keys = [row[0] for row in rows]
+        if any(isinstance(k, bytes) or (isinstance(k, float) and not math.isfinite(k)) for k in keys):
+            raise CollectorError(CollectorErrorCode.CONFIG_INVALID)
+        data["unexpected_keys"] = keys
+    return {"sqlite": data}
 
 
 class SqliteCollector:

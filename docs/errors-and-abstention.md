@@ -31,3 +31,16 @@ The demo: an agent summary in metadata claims success while the observation
 says `validation_error: true` → the no-error assertion is **refuted** →
 `failure`. The same criterion with the observation simply absent →
 **abstained**. Truth can be false while evidence cannot establish it.
+
+## Before you retry
+
+`failure` and `abstained` describe what the evidence showed at one moment. Neither is
+permission to run the action again:
+
+- **A missing record may be late.** A queue, a slow API or a delayed write can still
+  deliver it. Retrying a payment, a refund or an email then does it twice.
+- **An unreadable destination says nothing** about whether the action happened.
+
+Wait as long as a delivery can normally take and check again, ask the system that
+performs the action, or make the retry harmless with an idempotency key. nitelos does
+none of this for you: it reports, and your code decides.

@@ -156,3 +156,14 @@ def test_sql08_cli_kind(database: Path, tmp_path: Path) -> None:
     config.write_text(json.dumps(_config(database)), encoding="utf-8")
     assert cli_main(["collect", "sqlite", "--config", str(config), "--out", str(out)]) == 0
     assert json.loads(out.read_text(encoding="utf-8"))["evidence"][0]["data"]["sqlite"]["row_count"] == 0
+
+
+def test_sql09_unexpected_keys_are_listed_only_on_request(database: Path) -> None:
+    # expected A and B, found A and C: the count matches, one is missing and one is extra
+    _insert(database, ("r1", "A", 1, 1), ("r1", "C", 2, 1), ("r1", "C", 2, 1), ("r1", None, 0, 1))
+    assert "unexpected_keys" not in _data(_config(database))
+    listed = _data(_config(database, list_unexpected=True))
+    assert listed["unexpected_keys"] == [None, "C"]
+    assert listed["unexpected_count"] == 3
+    capped = _config(database, keys=["A"], list_unexpected=True, limits={"max_list_items": 1})
+    assert len(_data(capped)["unexpected_keys"]) == 1

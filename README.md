@@ -15,7 +15,7 @@ say what must be true, it reads the evidence, and it answers `success`, `failure
 or `abstained`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-story.webp" width="800" alt="A refund job on a conveyor. The sign says success, 3 of 3 refunds sent, but the tray for R-1042 is empty and nobody notices. Later a customer asks: where is my refund? Customer complaints: 1. The film rewinds. This time nitelos checks the trays: failure, R-1042 expected 1, found 0. The refund is sent again and the check says success. Customer complaints: 0.">
+  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-story.webp" width="800" alt="A refund job on a conveyor. The sign says success, 3 of 3 refunds sent, but the tray for R-1042 is empty and nobody notices. Later a customer asks: where is my refund? Customer complaints: 1. The film rewinds. This time nitelos checks the trays: failure, R-1042 expected 1, found 0. You check why, then resend it, and the check says success. Customer complaints: 0.">
 </p>
 
 - **It can say "I cannot tell".** Missing or unreadable evidence gives `abstained`,
@@ -156,6 +156,9 @@ Anything else that produces JSON works too: see
 
 - It checks the criteria you wrote and nothing more. A `success` is only as good
   as they are.
+- **`failure` does not mean "send it again".** It means the record was not there when
+  nitelos looked. It may still arrive, and sending a refund twice pays it twice. Check
+  the source or use an idempotency key before you retry.
 - A matching record does not prove which run wrote it.
 - A digest shows that evidence did not change after capture. It does not show that
   the capture was honest. See [docs/evidence-limits.md](docs/evidence-limits.md).
