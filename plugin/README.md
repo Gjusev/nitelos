@@ -32,11 +32,11 @@ Both hooks do nothing in projects without `.nitelos/criteria.json` or
 ## What it reads, writes and sends
 
 - **Reads:** the criteria file, and only the sources you configure: JUnit XML
-  reports, `git` state, a GitHub pull request, or a JSON URL.
+  reports, `git` state, a GitHub pull request, a JSON URL, or a SQLite table.
 - **Writes:** one small file per session in `nitelos-hooks` under your temporary
   folder, with the session id and the turn start time. The hooks never write to
   your repository.
-- **Sends:** nothing by default. The `junit` and `git` collectors stay on your
+- **Sends:** nothing by default. The `junit`, `git` and `sqlite` collectors stay on your
   machine. If you enable the `github` collector, it calls the GitHub API and uses
   `GITHUB_TOKEN` or `GH_TOKEN` if set. If you enable the `http` collector, it
   requests the URL you configured. There is no telemetry.
