@@ -1,6 +1,6 @@
 [project]
 name = "nitelos"
-version = "0.3.0"
+version = "0.3.1"
 description = "Verify the outcome, not the attempt: evidence-based success verification for AI agents."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -53,7 +53,7 @@ deepeval = [
     "deepeval>=2.0",
 ]
 mcp = [
-    "mcp>=1.0",
+    "mcp>=2.0,<3",
 ]
 inspect = [
     "inspect-ai>=0.3.282,<0.4",

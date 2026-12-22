@@ -6,6 +6,22 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-22
+
+### Added
+
+- `nitelos mcp` starts the MCP stdio server, so `uvx --with mcp==2.3.0 nitelos mcp`
+  works without a prior install. Without the `mcp` extra it exits 2 and names the
+  install command.
+- `server.json` and the README ownership marker for the MCP Registry
+  (`io.github.Gjusev/nitelos`).
+
+### Fixed
+
+- The `mcp` extra now requires `mcp>=2.0,<3`. It declared `mcp>=1.0`, but the
+  server uses the 2.x API and failed to import with 1.x.
+- The MCP server reports its version during initialization (it was empty).
+
 ## [0.3.0] - 2026-12-21
 
 ### Added
@@ -114,7 +130,8 @@ integration branches.
 
 - Evaluation results, with every denominator, are in [reports/v0.1/SUMMARY.md](reports/v0.1/SUMMARY.md): the deterministic path conformed on 120 of 120 authored synthetic cases; the experimental visual backend over-claims (decisive accuracy 26 of 38 in each split; unsafe acceptance 7 of 18 in each split). Final-test labels were audited by two independent AI reviewers plus adjudication; no human annotation audit was performed (ADR-013). No claim is made about real-world performance.
 
-[Unreleased]: https://github.com/Gjusev/nitelos/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Gjusev/nitelos/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/Gjusev/nitelos/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Gjusev/nitelos/compare/v0.2.0rc1...v0.3.0
 [0.2.0rc1]: https://github.com/Gjusev/nitelos/compare/v0.1.0...v0.2.0rc1
 [0.1.0]: https://github.com/Gjusev/nitelos/releases/tag/v0.1.0

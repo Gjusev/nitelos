@@ -10,6 +10,7 @@ Subcommands:
   so the CLI starts offline).
 - ``hooks install --harness claude-code|codex|opencode [--target FILE] [--force]``
   — write the hook config snippet (extra ``hooks``).
+- ``mcp`` — serve MCP over stdio (extra ``mcp``); configured by environment only.
 
 (or, from a checkout before the console script is installed,
 ``python -m nitelos.cli …``). Exit codes: 0 collected; 2 bad args,
@@ -173,17 +174,34 @@ def _run_hooks_install(argv: Sequence[str]) -> int:
     return install_main(args)
 
 
+def _run_mcp(argv: Sequence[str]) -> int:
+    """``nitelos mcp``: serve MCP over stdio (extra ``mcp``)."""
+    argparse.ArgumentParser(
+        prog="nitelos mcp",
+        description="Serve MCP over stdio; configured by NITELOS_MCP_* environment variables.",
+    ).parse_args(argv)
+    try:
+        from nitelos.integrations.mcp_server import main as mcp_main  # noqa: PLC0415 - lazy: extra `mcp`
+    except ImportError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    return mcp_main()
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI; returns the process exit code (see the module docstring).
 
     Subcommands: ``collect`` (NIT-017 debug collector), ``langfuse backfill``
-    (extra ``langfuse``) and ``hooks install`` (extra ``hooks``).
+    (extra ``langfuse``), ``hooks install`` (extra ``hooks``) and ``mcp``
+    (extra ``mcp``).
     """
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "langfuse":
         return _run_langfuse_backfill(argv[1:])
     if argv and argv[0] == "hooks":
         return _run_hooks_install(argv[1:])
+    if argv and argv[0] == "mcp":
+        return _run_mcp(argv[1:])
     return _run_collect(argv)
 
 

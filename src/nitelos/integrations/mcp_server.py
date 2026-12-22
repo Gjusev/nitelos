@@ -17,8 +17,8 @@ an injection string inside an observation influences nothing.
 
 Requires the ``mcp`` extra; importing this module without the package raises
 :class:`ImportError` naming the install command. Importing ``nitelos`` never
-loads mcp (BND-01). The stdio entry point is ``python -m
-nitelos.integrations.mcp_server``.
+loads mcp (BND-01). The stdio entry point is ``nitelos mcp``
+(or ``python -m nitelos.integrations.mcp_server``).
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from nitelos import Verifier
+from nitelos import Verifier, __version__
 from nitelos.collect import run_collector
 from nitelos.errors import RequestValidationError
 from nitelos.schemas import parse_request
@@ -245,7 +245,7 @@ _ACTIVE_CONFIG: list[McpServerConfig] = [McpServerConfig(criteria_path=Path(".ni
 def build_server(config: McpServerConfig) -> Server:
     """Wire the handlers into a lowlevel Server (constructor registration)."""
     _ACTIVE_CONFIG[0] = config
-    return Server("nitelos", on_list_tools=on_list_tools, on_call_tool=on_call_tool)
+    return Server("nitelos", version=__version__, on_list_tools=on_list_tools, on_call_tool=on_call_tool)
 
 
 async def _run_stdio(config: McpServerConfig) -> None:

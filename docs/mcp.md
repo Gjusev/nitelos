@@ -17,8 +17,18 @@ host-authored JSON mapping each enabled kind to its pinned config):
 NITELOS_MCP_CRITERIA=.nitelos/criteria.json
 NITELOS_MCP_COLLECTORS=junit
 NITELOS_MCP_COLLECTOR_CONFIGS=collectors.json
-python -m nitelos.integrations.mcp_server
+nitelos mcp
 ```
+
+`python -m nitelos.integrations.mcp_server` is equivalent. Without installing
+anything first:
+
+```text
+uvx --with mcp==2.3.0 nitelos mcp
+```
+
+The [MCP Registry](https://registry.modelcontextprotocol.io) entry is
+`io.github.Gjusev/nitelos`; its metadata lives in `server.json`.
 
 Nothing runs unless the host pins it: `NITELOS_MCP_COLLECTORS` defaults to
 empty and an enabled kind without a pinned config is a tool error.
