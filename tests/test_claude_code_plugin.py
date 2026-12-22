@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -282,3 +283,50 @@ def test_hook12_check_role_never_blocks(tmp_path: Path) -> None:
     assert isinstance(lines, list)
     assert lines
     assert any("tests-green" in line for line in lines)
+
+
+def _launch(role: str, cwd: Path, *, python: str, stdin: str = "") -> subprocess.CompletedProcess[str]:
+    bash = shutil.which("bash")
+    # the System32 bash is WSL, which cannot see this environment
+    if bash is None or "system32" in bash.lower():
+        pytest.skip("needs a native bash")
+    env = {
+        **os.environ,
+        "NITELOS_PYTHON": python,
+        "NITELOS_HOOK_STATE_DIR": str(cwd / "state"),
+        "PYTHONPATH": str(ROOT / "src"),
+    }
+    return subprocess.run(
+        [bash, (PLUGIN / "hooks" / "nitelos-hook.sh").as_posix(), role],
+        input=stdin,
+        capture_output=True,
+        text=True,
+        cwd=cwd,
+        env=env,
+        check=False,
+    )
+
+
+def test_hook13_launcher_is_silent_in_projects_without_criteria(tmp_path: Path) -> None:
+    for role in ("prompt", "stop"):
+        proc = _launch(role, tmp_path, python="/nonexistent/python", stdin=_stop_input(tmp_path))
+        assert (proc.returncode, proc.stdout, proc.stderr) == (0, "", "")
+
+
+def test_hook14_launcher_names_the_install_command_when_nitelos_cannot_run(tmp_path: Path) -> None:
+    _criteria(tmp_path)
+    proc = _launch("stop", tmp_path, python="/nonexistent/python", stdin=_stop_input(tmp_path))
+    assert proc.returncode == 0
+    assert "pip install nitelos" in json.loads(proc.stdout)["systemMessage"]
+    assert _launch("prompt", tmp_path, python="/nonexistent/python").stdout == ""
+
+
+def test_hook15_launcher_runs_the_whole_turn_and_blocks(tmp_path: Path) -> None:
+    _criteria(tmp_path)
+    event = _stop_input(tmp_path)
+    assert _launch("prompt", tmp_path, python=sys.executable, stdin=event).stdout == ""
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "junit.xml").write_bytes(FAILING_JUNIT)
+    proc = _launch("stop", tmp_path, python=sys.executable, stdin=event)
+    assert json.loads(proc.stdout)["decision"] == "block"
+    assert "WOULD BLOCK" in _launch("check", tmp_path, python=sys.executable).stdout

@@ -6,6 +6,14 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Claude Code plugin 0.3.0: the hooks do nothing in projects without a
+  `.nitelos` criteria file (they warned on every stop), and the launcher picks an
+  interpreter that has nitelos, which skips the Windows Store `python3` stub.
+  When none has it, the Stop hook shows the install command. The plugin has its
+  own README and icon.
+
 ## [0.3.1] - 2026-12-22
 
 ### Added

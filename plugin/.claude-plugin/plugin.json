@@ -1,6 +1,7 @@
 {
   "name": "nitelos",
-  "version": "0.2.0",
+  "displayName": "Nitelos",
+  "version": "0.3.0",
   "description": "Verify the outcome, not the attempt: check the agent's stop claim against collected evidence (JUnit test reports, git state).",
   "author": {"name": "Nitelos contributors"},
   "homepage": "https://github.com/Gjusev/nitelos",
