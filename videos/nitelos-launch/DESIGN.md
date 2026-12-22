@@ -121,6 +121,14 @@ the command above it, labeled "real output". No background grid, no gradient
 glow, no particles, no robots, no sparkles, no invented numbers, no customer
 logos.
 
+## Warehouse style (2026-12-22, the owner's choice)
+
+For the README animation and post images: an isometric 3D warehouse with real shadows.
+The conveyor explains the check, and the job's sign stays green while the scene turns red.
+Lavender `#DAD5FF`, violet `#5B4BDB`, parcels `#F59A4B`, failure `#FF9AA2`, success
+`#BDF0D2`, type Bricolage Grotesque. The logo is unchanged. The films above keep the
+original system.
+
 ## Brand override record (R-37)
 
 - The tagline "Verify the outcome, not the attempt." uses a "not X, Y"

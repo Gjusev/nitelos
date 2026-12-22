@@ -15,7 +15,7 @@ say what must be true, it reads the evidence, and it answers `success`, `failure
 or `abstained`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-refund.gif" width="800" alt="A refund job reports success. Three refunds were approved: R-1041, R-1042 and R-1043. nitelos reads the database and finds one row for R-1041, none for R-1042 and one for R-1043. Decision: failure, R-1042 expected 1, found 0. It answers success only when all three are there, and abstained when it can't read the database.">
+  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-warehouse.webp" width="800" alt="A conveyor in a warehouse. A sign says: refund job, success, 3 of 3 refunds sent. nitelos checks each tray. R-1041 holds a parcel. The tray for R-1042 is empty: failure, expected 1, found 0. The refund is sent again, nitelos checks it again, and the answer is success.">
 </p>
 
 - **It can say "I cannot tell".** Missing or unreadable evidence gives `abstained`,
