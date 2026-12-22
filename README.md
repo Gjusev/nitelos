@@ -81,7 +81,7 @@ against a live release is still pending (see [NOTES.md](NOTES.md)).
 | Integration | What it does | Guide |
 |---|---|---|
 | Claude Code plugin | Stop hook that blocks a stop when verification fails; `/nitelos:init`, `/nitelos:check` | [docs/claude-code.md](docs/claude-code.md) |
-| Collectors: git, junit, github, http, Playwright | Read-only evidence collection with caps, redaction and provenance | [docs/collectors.md](docs/collectors.md) |
+| Collectors: git, junit, github, http, sqlite, Playwright | Read-only evidence collection with caps, redaction and provenance | [docs/collectors.md](docs/collectors.md) |
 | MCP server | `verify_outcome`, host-pinned `collect`, read-only `describe_criteria` over stdio | [docs/mcp.md](docs/mcp.md) |
 | Inspect AI scorer | Verification as a `C`/`I`/`A` score with abstention-aware accuracy | [docs/inspect.md](docs/inspect.md) |
 | DeepEval metric | Deterministic 1/0 `NitelosOutcomeMetric` | [docs/deepeval.md](docs/deepeval.md) |

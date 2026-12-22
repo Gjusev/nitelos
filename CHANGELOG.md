@@ -6,6 +6,13 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- SQLite read-back collector (kind `sqlite`, standard library only). It reports
+  missing, duplicated and unexpected records as explicit counts, so a missing
+  record fails a criterion instead of abstaining. An unreadable database still
+  abstains.
+
 ### Changed
 
 - Claude Code plugin 0.3.0: the hooks do nothing in projects without a
