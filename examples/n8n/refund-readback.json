@@ -1,0 +1,69 @@
+{
+  "id": "nitelosReadback1",
+  "name": "Refund read-back",
+  "nodes": [
+    {
+      "id": "b1",
+      "name": "Read-back",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "refund-readback",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "webhookId": "nitelos-refund-readback",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "nitelosHeader001",
+          "name": "Refund webhooks"
+        }
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Read source and destination",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        420,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n  (SELECT coalesce(json_agg(id ORDER BY id), '[]') FROM refund_requests WHERE trim(status) = 'approved') AS approved,\n  (SELECT coalesce(json_agg(id ORDER BY id), '[]') FROM refunds) AS written",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "nitelosPostgres1",
+          "name": "Postgres (refunds)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Read-back": {
+      "main": [
+        [
+          {
+            "node": "Read source and destination",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

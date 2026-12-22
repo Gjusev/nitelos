@@ -1,0 +1,147 @@
+{
+  "id": "nitelosRefundJob",
+  "name": "Refund job",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Start",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "refund-job",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "webhookId": "nitelos-refund-job",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "nitelosHeader001",
+          "name": "Refund webhooks"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Read requests",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        420,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, status FROM refund_requests ORDER BY id",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "nitelosPostgres1",
+          "name": "Postgres (refunds)"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Only approved",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a4",
+      "name": "Write refund",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        860,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO refunds (id) VALUES ($1) RETURNING id",
+        "options": {
+          "queryReplacement": "={{ $json.id }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "nitelosPostgres1",
+          "name": "Postgres (refunds)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read requests": {
+      "main": [
+        [
+          {
+            "node": "Only approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only approved": {
+      "main": [
+        [
+          {
+            "node": "Write refund",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

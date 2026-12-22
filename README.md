@@ -141,6 +141,7 @@ outcome. All codes are in
 | You have | Use | Guide |
 |---|---|---|
 | Records in SQLite, a JSON API, a GitHub pull request, JUnit reports or a git repository | Collectors | [docs/collectors.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/collectors.md) |
+| An n8n workflow | A check that runs outside n8n and reads the destination (no n8n node) | [docs/n8n.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/n8n.md) |
 | Claude Code | A plugin that stops Claude from finishing while your tests fail | [docs/claude-code.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/claude-code.md) |
 | Codex or OpenCode | Hook adapters (tested offline, not yet against live releases) | [docs/hooks.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/hooks.md) |
 | An MCP client | `uvx --with mcp==2.3.0 nitelos mcp` | [docs/mcp.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/mcp.md) |

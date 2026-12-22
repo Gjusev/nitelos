@@ -21,6 +21,7 @@ runnable check. This index is organized by what you are trying to do.
 | Review the security and privacy boundaries | [security-privacy.md](security-privacy.md) |
 | Export one span per verification | [opentelemetry.md](opentelemetry.md) |
 | Verify agent stops in Claude Code | [claude-code.md](claude-code.md) |
+| Check what an n8n workflow really wrote | [n8n.md](n8n.md) |
 | Verify in Codex or OpenCode | [hooks.md](hooks.md) |
 | Send verdicts to Langfuse | [langfuse.md](langfuse.md) |
 | Expose verification over MCP | [mcp.md](mcp.md) |

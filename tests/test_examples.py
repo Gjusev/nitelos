@@ -340,3 +340,20 @@ def test_readme_program_prints_what_the_readme_says(tmp_path: Path) -> None:
     )
     assert proc.returncode == 0, proc.stderr
     assert proc.stdout == printed
+
+
+def test_n8n_example_decisions_and_workflow_files() -> None:
+    example = _load_example("n8n/check_refunds")
+    approved = ["R-1041", "R-1042", "R-1043"]
+    for written, decision in (
+        (["R-1041", "R-1043"], "failure"),
+        (approved, "success"),
+        ([*approved, "R-1041"], "failure"),
+        ([*approved, "R-9999"], "failure"),
+        ([], "failure"),
+    ):
+        assert str(example.check(approved, written).decision) == decision, written
+    assert example.read_back("file:///no/such/readback.json", "token") is None
+    for name in ("refund-job", "refund-readback"):
+        workflow = json.loads((EXAMPLES / "n8n" / f"{name}.json").read_text(encoding="utf-8"))
+        assert workflow["nodes"][0]["parameters"]["authentication"] == "headerAuth"

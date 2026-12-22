@@ -12,6 +12,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 - SQLite collector: `list_unexpected` names the extra records, up to
   `limits.max_list_items`. Off by default because keys can be personal data.
+- Guide and example for n8n: check from outside what a workflow really wrote
+  (`docs/n8n.md`, `examples/n8n/`).
 - Docs: `failure` is not permission to retry, in the README and in
   `docs/errors-and-abstention.md`.
 
