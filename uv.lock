@@ -1643,7 +1643,7 @@ wheels = [
 
 [[package]]
 name = "nitelos"
-version = "0.3.0"
+version = "0.3.1"
 source = { editable = "." }
 dependencies = [
     { name = "pillow" },
@@ -1707,7 +1707,7 @@ requires-dist = [
     { name = "inspect-ai", marker = "extra == 'inspect'", specifier = ">=0.3.282,<0.4" },
     { name = "langfuse", marker = "extra == 'langfuse'", specifier = ">=4.6,<6" },
     { name = "langgraph", marker = "extra == 'langgraph'", specifier = ">=0.2" },
-    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=1.0" },
+    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.0,<3" },
     { name = "num2words", marker = "extra == 'local'", specifier = ">=0.5.14" },
     { name = "numpy", marker = "extra == 'eval'", specifier = ">=2.5.4" },
     { name = "numpy", marker = "extra == 'gate'", specifier = ">=2.5.4" },

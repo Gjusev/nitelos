@@ -290,3 +290,30 @@ def test_cli05_langfuse_backfill_requires_criterion(tmp_path: Path) -> None:
 
     with pytest.raises(SystemExit):
         main(["langfuse", "backfill"])
+
+
+def test_mcp_without_the_extra_exits_2_with_the_install_command(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import sys
+
+    from nitelos.cli import main
+
+    monkeypatch.delitem(sys.modules, "nitelos.integrations.mcp_server", raising=False)
+    monkeypatch.setitem(sys.modules, "mcp", None)
+    monkeypatch.setitem(sys.modules, "mcp.server.lowlevel", None)
+    assert main(["mcp"]) == 2
+    assert "nitelos[mcp]" in capsys.readouterr().err
+
+
+def test_registry_metadata_matches_the_package() -> None:
+    import tomllib
+
+    root = Path(__file__).resolve().parents[1]
+    if not (root / "server.json").exists():
+        pytest.skip("server.json is not part of the sdist")
+    server = json.loads((root / "server.json").read_text(encoding="utf-8"))
+    version = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    assert server["version"] == server["packages"][0]["version"] == version
+    assert f"mcp-name: {server['name']} -->" in (root / "README.md").read_text(encoding="utf-8")
+    assert len(server["description"]) <= 100

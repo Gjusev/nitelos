@@ -113,3 +113,42 @@ def test_mcp13_enabled_but_unconfigured_kind_is_an_error(report: dict[str, Any])
     assert (
         "not enabled" in report["unconfigured_text"] or "not host-configured" in report["unconfigured_text"]
     )
+
+
+def test_mcp14_cli_serves_the_protocol_over_stdio() -> None:
+    from nitelos import __version__
+
+    messages = [
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "test", "version": "1"},
+            },
+        },
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+    ]
+    with subprocess.Popen(
+        [sys.executable, "-m", "nitelos.cli", "mcp"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        cwd=ROOT,
+    ) as proc:
+        assert proc.stdin is not None
+        assert proc.stdout is not None
+        replies = []
+        for message in messages:
+            proc.stdin.write(json.dumps(message) + "\n")
+            proc.stdin.flush()
+            if "id" in message:
+                replies.append(json.loads(proc.stdout.readline()))
+        proc.stdin.close()
+        assert proc.wait(timeout=30) == 0
+    assert replies[0]["result"]["serverInfo"] == {"name": "nitelos", "version": __version__}
+    assert len(replies[1]["result"]["tools"]) == 3

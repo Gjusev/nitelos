@@ -1,0 +1,51 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Gjusev/nitelos",
+  "title": "nitelos",
+  "description": "Verify what an AI agent did against evidence: success, failure or abstained. No LLM calls.",
+  "repository": {
+    "url": "https://github.com/Gjusev/nitelos",
+    "source": "github"
+  },
+  "version": "0.3.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "nitelos",
+      "version": "0.3.1",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "mcp==2.3.0",
+          "description": "The MCP SDK, an optional extra of nitelos"
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "NITELOS_MCP_CRITERIA",
+          "description": "Path to the criteria file (read only)",
+          "default": ".nitelos/criteria.json"
+        },
+        {
+          "name": "NITELOS_MCP_COLLECTORS",
+          "description": "Comma-separated collector kinds to enable, e.g. junit,git. Empty enables none."
+        },
+        {
+          "name": "NITELOS_MCP_COLLECTOR_CONFIGS",
+          "description": "Path to a JSON file with the pinned configuration of each enabled collector"
+        }
+      ]
+    }
+  ]
+}
