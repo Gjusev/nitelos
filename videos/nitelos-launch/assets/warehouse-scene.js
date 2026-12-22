@@ -1,5 +1,6 @@
 // The warehouse: one deterministic scene, a pure function of t (seconds, 0 to 17).
-function warehouse(canvas, W, H, ui) {
+// shared by every warehouse film: renderer, light, floor, materials and helpers
+function kit(canvas, W, H) {
   const T = THREE, C = { bg: "#DAD5FF", bad: "#FF9AA2", good: "#BDF0D2", ink: "#2B2170", white: "#FFFFFF", side: "#EFECFF", tray: "#5B4BDB", belt: "#3A2F96", slat: "#5144BE", box: "#F59A4B", tape: "#FFE0BD", rack: "#B9B0F5", ok: "#27B36A", no: "#E8344E" };
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
   const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), out = (x) => 1 - Math.pow(1 - x, 4);
@@ -7,7 +8,7 @@ function warehouse(canvas, W, H, ui) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.outputColorSpace = T.SRGBColorSpace;
   const s = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, -100, 200);
-  s.add(new T.HemisphereLight("#ffffff", "#b9b0f5", 2.1));
+  const sky = new T.HemisphereLight("#ffffff", "#b9b0f5", 2.1); s.add(sky);
   const sun = new T.DirectionalLight("#ffffff", 2.3); sun.position.set(7, 16, 10); sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 0.1, far: 60 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0006; s.add(sun);
   const mat = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
@@ -29,6 +30,13 @@ function warehouse(canvas, W, H, ui) {
   const F = "'Bricolage Grotesque', system-ui, sans-serif";
   const floor = new T.Mesh(new T.PlaneGeometry(120, 120), new T.ShadowMaterial({ color: "#2B2170", opacity: 0.2 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
 
+  function parcel(w = 1.45, h = 1.15, d = 1.3) { const g = new T.Group(); g.add(rbox(w, h, d, M.box, 0.05)); const tp = rbox(0.3, h + 0.012, d + 0.012, M.tape, 0.05); tp.position.y = -0.003; g.add(tp); return g; }
+  const iso = (tx, ty, tz, half) => { const a = W / H; half *= Math.max(1, 1.42 / a); cam.left = -half * a; cam.right = half * a; cam.top = half; cam.bottom = -half; cam.position.set(tx + 20, ty + 17, tz + 26); cam.lookAt(tx, ty, tz); cam.updateProjectionMatrix(); };
+  return { T, C, M, F, s, cam, r, sun, sky, clamp, lerp, io, out, seg, rbox, put, label, parcel, iso, mat };
+}
+
+function warehouse(canvas, W, H, ui) {
+  const { T, C, M, F, s, cam, r, sun, sky, clamp, lerp, io, out, seg, rbox, put, label, parcel, iso } = kit(canvas, W, H);
   // conveyor along x
   put(rbox(44, 0.5, 2.7, M.side, 0.1), 0, 1.15, 0); put(rbox(44, 0.12, 2.1, M.belt, 0.03), 0, 1.62, 0);
   for (const z of [-1.28, 1.28]) put(rbox(44, 0.28, 0.16, M.white, 0.05), 0, 1.62, z);
@@ -36,7 +44,6 @@ function warehouse(canvas, W, H, ui) {
   const slats = []; for (let i = 0; i < 44; i++) { const b = new T.Mesh(new T.BoxGeometry(0.12, 0.03, 2), M.slat); b.receiveShadow = true; put(b, 0, 1.755, 0); slats.push(b); }
 
   // pallet racks behind, for depth
-  function parcel(w = 1.45, h = 1.15, d = 1.3) { const g = new T.Group(); g.add(rbox(w, h, d, M.box, 0.05)); const tp = rbox(0.3, h + 0.012, d + 0.012, M.tape, 0.05); tp.position.y = -0.003; g.add(tp); return g; }
   for (const [x, z] of [[-9.5, -7], [-1, -8.2], [8, -7.4]]) {
     for (const px of [-2.6, 2.6]) for (const pz of [-0.8, 0.8]) put(rbox(0.2, 5.2, 0.2, M.rack, 0.04), x + px, 0, z + pz);
     for (const y of [0.4, 2.5, 4.6]) put(rbox(5.5, 0.18, 1.9, M.white, 0.04), x, y, z);
@@ -73,7 +80,6 @@ function warehouse(canvas, W, H, ui) {
 
   let lastN = -1;
   const A = new T.Color(), B = new T.Color();
-  const iso = (tx, ty, tz, half) => { const a = W / H; half *= Math.max(1, 1.2 / a); cam.left = -half * a; cam.right = half * a; cam.top = half; cam.bottom = -half; cam.position.set(tx + 20, ty + 17, tz + 26); cam.lookAt(tx, ty, tz); cam.updateProjectionMatrix(); };
   document.fonts && ["800 40px", "600 40px"].forEach((f) => document.fonts.load(f + " " + F));
   name.redraw(); trays.forEach((q) => q.g.children.forEach((c) => c.redraw && c.redraw()));
 
@@ -95,6 +101,15 @@ function warehouse(canvas, W, H, ui) {
     const sq = t > land ? 0.15 * Math.exp(-9 * (t - land)) * Math.cos(26 * (t - land)) : 0; q.p.scale.set(1 + sq / 2, 1 - sq, 1 + sq / 2);
     const g = seg(t, 4.7, 4.95, lin) - seg(t, 9.65, 9.8, lin); gh.visible = gh2.visible = g > 0.01; gh.material.opacity = g; for (const o of [gh, gh2]) o.position.set(q.g.position.x, 2.54, 0);
     const z = seg(t, 3.7, 5.0) - seg(t, 11.9, 13.4); if (ui.view) iso(...ui.view); else iso(lerp(-1.9, -1.75, z), lerp(2.6, 2.05, z), 0, lerp(6.5, 3.75, z));
+    if (ui.without) { // nobody checks: the belt never stops and the empty tray leaves
+      const go = X0 - 1.75 * GAP + 0.86 * GAP * t;
+      trays.forEach((q) => { q.g.position.x = go - q.i * GAP; }); trays[1].p.visible = false;
+      slats.forEach((b, i) => { b.position.x = (((i + go) % 44) + 44) % 44 - 22; });
+      gh.visible = gh2.visible = false; s.background = A.set(C.bg).clone(); iso(-1.9, 2.6, 0, 6.5);
+    }
+    const dusk = ui.dusk === undefined ? (ui.without ? seg(t, 6, 6.8) : 0) : ui.dusk; // evening: time has passed
+    s.background.lerp(B.set("#5F578F"), dusk); sun.intensity = lerp(2.3, 0.9, dusk); sky.intensity = lerp(2.1, 1.1, dusk);
+    arch.visible = !ui.without; arch.position.y = ui.archY || 0;
     r.render(s, cam);
     const show = (e, a, b) => { const o = Math.min(clamp((t - a) / 0.15), clamp((b - t) / 0.15)); e.style.opacity = o; e.style.visibility = o > 0 ? "visible" : "hidden"; };
     show(ui.a, -1, 1.85); show(ui.b, 1.95, 4.6); show(ui.fail, 4.85, 8.7); show(ui.fix, 8.8, 10.65); show(ui.ok, 10.85, 13.2);

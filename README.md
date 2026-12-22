@@ -15,7 +15,7 @@ say what must be true, it reads the evidence, and it answers `success`, `failure
 or `abstained`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-warehouse.webp" width="800" alt="A conveyor in a warehouse. A sign says: refund job, success, 3 of 3 refunds sent. nitelos checks each tray. R-1041 holds a parcel. The tray for R-1042 is empty: failure, expected 1, found 0. The refund is sent again, nitelos checks it again, and the answer is success.">
+  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-story.webp" width="800" alt="A refund job on a conveyor. The sign says success, 3 of 3 refunds sent, but the tray for R-1042 is empty and nobody notices. Later a customer asks: where is my refund? Customer complaints: 1. The film rewinds. This time nitelos checks the trays: failure, R-1042 expected 1, found 0. The refund is sent again and the check says success. Customer complaints: 0.">
 </p>
 
 - **It can say "I cannot tell".** Missing or unreadable evidence gives `abstained`,
@@ -110,6 +110,10 @@ Add `R-1042` to the `INSERT` and it prints `success`. The example
 with all three answers, including a database that cannot be read, is [examples/sqlite_missing_refund.py](examples/sqlite_missing_refund.py).
 
 ## How it works
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-connect.webp" width="800" alt="Your job writes its results to a database, an API or files. You write a list of what must be there. nitelos reads the results, compares them with your list and tells your code: success, failure or abstained. Your code decides what happens next. The job itself is not connected to nitelos.">
+</p>
 
 1. **You write down what "done" means** as criteria, such as "refund R-1042 exists
    once". Take them from your source or your specification, never from the agent.
