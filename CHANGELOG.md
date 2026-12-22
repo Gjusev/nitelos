@@ -22,6 +22,13 @@ follows [Semantic Versioning](https://semver.org/).
   server uses the 2.x API and failed to import with 1.x.
 - The MCP server reports its version during initialization (it was empty).
 
+### Security
+
+- The release audit reports CVE-2026-137940 (moderate) in Pillow 13.0.0, published
+  2026-12-22 with no fixed release yet. It needs an `ImageMath` division or modulo;
+  nitelos never uses `ImageMath`, so the shipped code does not reach it. The Pillow
+  requirement already accepts a 13.x fix.
+
 ## [0.3.0] - 2026-12-21
 
 ### Added
