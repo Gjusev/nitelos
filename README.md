@@ -15,7 +15,7 @@ say what must be true, it reads the evidence, and it answers `success`, `failure
 or `abstained`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-warehouse.webp" width="800" alt="A conveyor in a warehouse. A sign says: refund job, success, 3 of 3 refunds sent. nitelos checks each tray. R-1041 holds a parcel. The tray for R-1042 is empty: failure, expected 1, found 0. The refund is sent again, nitelos checks it again, and the answer is success.">
+  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-compare.webp" width="800" alt="Two conveyors with the same missing refund. In both, a sign says success, 3 of 3 refunds sent. Without a check, the empty tray for R-1042 leaves and later a customer asks: where is my refund? With nitelos, the answer is failure, expected 1, found 0. The refund is sent again and checked.">
 </p>
 
 - **It can say "I cannot tell".** Missing or unreadable evidence gives `abstained`,
@@ -110,6 +110,10 @@ Add `R-1042` to the `INSERT` and it prints `success`. The example
 with all three answers, including a database that cannot be read, is [examples/sqlite_missing_refund.py](examples/sqlite_missing_refund.py).
 
 ## How it works
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/nitelos-warehouse.webp" width="800" alt="A conveyor in a warehouse. A sign says: refund job, success, 3 of 3 refunds sent. nitelos checks each tray. R-1041 holds a parcel. The tray for R-1042 is empty: failure, expected 1, found 0. The refund is sent again, nitelos checks it again, and the answer is success.">
+</p>
 
 1. **You write down what "done" means** as criteria, such as "refund R-1042 exists
    once". Take them from your source or your specification, never from the agent.

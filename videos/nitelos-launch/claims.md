@@ -29,7 +29,8 @@ Editorial lines (questions, instructions to the viewer) are marked as such.
 | "Judged only on the evidence you supply." | product boundary | README ("It never acts on the agent's behalf: no clicks, no network fetches, no retries") |
 | Refund film: R-1041, R-1042, R-1043, rows 1 / 0 / 1, "expected 1, found 0", `failure`, `success`, `abstained` | fixture data + executed output | `examples/sqlite_missing_refund.py`; `evidence/sqlite_missing_refund.stdout.txt` (nitelos 0.4.0, 2026-12-22) |
 | Warehouse film: `R-1042: expected 1, found 0` / `failure`, then `expected 1, found 1` / `success` | fixture data + executed output | same example and stdout: the "one missing" and "all there" cases |
-| Warehouse film: the belt stops, "You send it again" | illustration | nitelos gives the verdict; stopping and resending is done by the caller's code |
+| Comparison film: "Your customer finds it", "Where is my refund?" | illustration | an invented example of what can happen when nobody checks; no claim about how often |
+| Warehouse and comparison films: the belt stops, "You send it again" | illustration | nitelos gives the verdict; stopping and resending is done by the caller's code |
 | Refund film: "refund job: success" | fixture text | the job's own report in the same example; not a nitelos decision |
 | `pip install nitelos` | distribution | PyPI `nitelos 0.1.0`, published 2026-10-16 via trusted publishing |
 | "Verify the outcome, not the attempt." | brand tagline | README, `pyproject.toml` description |

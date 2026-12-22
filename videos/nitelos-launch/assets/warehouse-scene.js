@@ -7,7 +7,7 @@ function warehouse(canvas, W, H, ui) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.outputColorSpace = T.SRGBColorSpace;
   const s = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, -100, 200);
-  s.add(new T.HemisphereLight("#ffffff", "#b9b0f5", 2.1));
+  const sky = new T.HemisphereLight("#ffffff", "#b9b0f5", 2.1); s.add(sky);
   const sun = new T.DirectionalLight("#ffffff", 2.3); sun.position.set(7, 16, 10); sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 0.1, far: 60 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0006; s.add(sun);
   const mat = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
@@ -73,7 +73,7 @@ function warehouse(canvas, W, H, ui) {
 
   let lastN = -1;
   const A = new T.Color(), B = new T.Color();
-  const iso = (tx, ty, tz, half) => { const a = W / H; half *= Math.max(1, 1.2 / a); cam.left = -half * a; cam.right = half * a; cam.top = half; cam.bottom = -half; cam.position.set(tx + 20, ty + 17, tz + 26); cam.lookAt(tx, ty, tz); cam.updateProjectionMatrix(); };
+  const iso = (tx, ty, tz, half) => { const a = W / H; half *= Math.max(1, 1.42 / a); cam.left = -half * a; cam.right = half * a; cam.top = half; cam.bottom = -half; cam.position.set(tx + 20, ty + 17, tz + 26); cam.lookAt(tx, ty, tz); cam.updateProjectionMatrix(); };
   document.fonts && ["800 40px", "600 40px"].forEach((f) => document.fonts.load(f + " " + F));
   name.redraw(); trays.forEach((q) => q.g.children.forEach((c) => c.redraw && c.redraw()));
 
@@ -95,6 +95,14 @@ function warehouse(canvas, W, H, ui) {
     const sq = t > land ? 0.15 * Math.exp(-9 * (t - land)) * Math.cos(26 * (t - land)) : 0; q.p.scale.set(1 + sq / 2, 1 - sq, 1 + sq / 2);
     const g = seg(t, 4.7, 4.95, lin) - seg(t, 9.65, 9.8, lin); gh.visible = gh2.visible = g > 0.01; gh.material.opacity = g; for (const o of [gh, gh2]) o.position.set(q.g.position.x, 2.54, 0);
     const z = seg(t, 3.7, 5.0) - seg(t, 11.9, 13.4); if (ui.view) iso(...ui.view); else iso(lerp(-1.9, -1.75, z), lerp(2.6, 2.05, z), 0, lerp(6.5, 3.75, z));
+    if (ui.without) { // nobody checks: the belt never stops, the empty tray leaves, time passes
+      const go = X0 - 1.75 * GAP + 0.86 * GAP * t, dusk = seg(t, 6, 6.8);
+      trays.forEach((q) => { q.g.position.x = go - q.i * GAP; }); trays[1].p.visible = false;
+      slats.forEach((b, i) => { b.position.x = (((i + go) % 44) + 44) % 44 - 22; });
+      arch.visible = gh.visible = gh2.visible = false;
+      s.background = A.set(C.bg).lerp(B.set("#5F578F"), dusk).clone(); sun.intensity = lerp(2.3, 0.9, dusk); sky.intensity = lerp(2.1, 1.1, dusk);
+      iso(-1.9, 2.6, 0, 6.5);
+    }
     r.render(s, cam);
     const show = (e, a, b) => { const o = Math.min(clamp((t - a) / 0.15), clamp((b - t) / 0.15)); e.style.opacity = o; e.style.visibility = o > 0 ? "visible" : "hidden"; };
     show(ui.a, -1, 1.85); show(ui.b, 1.95, 4.6); show(ui.fail, 4.85, 8.7); show(ui.fix, 8.8, 10.65); show(ui.ok, 10.85, 13.2);

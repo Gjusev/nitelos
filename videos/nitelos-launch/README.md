@@ -13,8 +13,9 @@ shown is real ([evidence/](evidence/commands.md)).
 | [proofs/qa.md](proofs/qa.md) | QA gates, seam test, problems found and fixed |
 | [assets/licenses.md](assets/licenses.md) | Fonts, GSAP, music, SFX: licenses and obligations |
 
-Compositions: `warehouse.html` (17 s, silent, 3D: a conveyor and an empty tray; source of
-the README animation, scene in `assets/warehouse-scene.js`), `refund.html` (22 s, the same
+Compositions: `compare.html` (13.5 s, silent, 3D: the same missing refund without a check and
+with nitelos; first README animation), `warehouse.html` (17 s, silent, 3D: a conveyor and an
+empty tray; second README animation), both with the scene in `assets/warehouse-scene.js`), `refund.html` (22 s, the same
 story as type), `explainer.html` (28 s: any model, the evidence, the criteria, the
 decision, who it is for; one virtual camera over one world), `workflow.html` (how it
 works in five steps, 24 s), `index.html` (main, 30 s), `demo.html` (60 s), `vertical.html` (30 s),
