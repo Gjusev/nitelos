@@ -6,6 +6,10 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- The n8n guide follows the editor step by step and says what was and was not tested.
+
 ## [0.5.0] - 2026-12-22
 
 ### Added
