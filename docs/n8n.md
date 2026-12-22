@@ -8,6 +8,9 @@ after the workflow and compares it with what should be there. n8n turns off the
 Execute Command node by default, and a check that lives outside the workflow also
 keeps working when the workflow does not.
 
+For a single workflow, a query of your own may be enough. See
+[Do you need this?](https://github.com/Gjusev/nitelos/blob/integration/v0.1/README.md#do-you-need-this)
+
 ## The example
 
 A workflow reads refund requests from Postgres, keeps the approved ones and writes

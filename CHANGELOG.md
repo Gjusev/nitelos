@@ -8,6 +8,7 @@ follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- README: "Do you need this?" says when your own code is enough.
 - The n8n guide follows the editor step by step and says what was and was not tested.
 
 ## [0.5.0] - 2026-12-22

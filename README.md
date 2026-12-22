@@ -136,6 +136,28 @@ is not `ok`, `decision` is `None`, so a broken check never looks like a failed
 outcome. All codes are in
 [docs/errors-and-abstention.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/errors-and-abstention.md).
 
+## Do you need this?
+
+**For one workflow, probably not.** A few lines of your own find a missing record:
+
+```python
+missing = set(approved) - set(written)
+```
+
+nitelos does not see anything your code could not see. You still decide what must be
+there and how to read it. It starts to pay off when:
+
+- **"I could not check" must never look like "all good".** A failed read gives
+  `abstained`, not an empty list that passes.
+- **Someone will ask for proof.** Each verdict keeps what was expected, what was read
+  and when, with a digest that shows later changes.
+- **You have many checks.** They share one format and the same three answers, and old
+  evidence is rejected instead of reused.
+- **An AI agent says it is done.** The Claude Code plugin and the MCP server already
+  connect the check to the agent.
+
+It has a cost: one more dependency, still in alpha, and more code than the line above.
+
 ## Use it where you work
 
 | You have | Use | Guide |
