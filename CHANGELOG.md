@@ -8,6 +8,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- n8n example: a third workflow receives the verdict and prepares a message for a
+  person, with screenshots of the real executions.
 - README: "Do you need this?" says when your own code is enough.
 - The n8n guide follows the editor step by step and says what was and was not tested.
 

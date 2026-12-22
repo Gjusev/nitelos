@@ -15,28 +15,47 @@ For a single workflow, a query of your own may be enough. See
 
 A workflow reads refund requests from Postgres, keeps the approved ones and writes
 them to a `refunds` table. The status of R-1042 is `approved ` with a trailing space,
-so the filter drops it. No node fails.
+so the filter drops it. No node fails:
+
+![The execution in n8n. Every node is green and the run succeeded. Three items leave Read requests and two leave Only approved.](assets/n8n-job-success.png)
+
+Three items go into the filter and two come out. n8n cannot know that this is wrong.
 
 | | |
 |---|---|
 | n8n says | `success` |
 | nitelos says | `failure`, R-1042 is missing |
 
-The files are in [examples/n8n](../examples/n8n/): the two workflows, the tables and
-the check.
+How the parts connect:
+
+```mermaid
+flowchart LR
+    S[(Source: approved refunds)] --> J[n8n: Refund job]
+    J --> D[(Destination: refunds)]
+    S --> R[n8n: Refund read-back]
+    D --> R
+    R --> N[check_refunds.py with nitelos]
+    N -- verdict --> V[n8n: Refund verdict]
+    V --> P[A person, only when needed]
+```
+
+The files are in [examples/n8n](../examples/n8n/): three workflows, the tables and the
+check.
 
 ## Set it up
 
 1. **Create the tables** from [schema.sql](../examples/n8n/schema.sql) in a test
    database.
-2. **Import both workflows:** open a new workflow, then **⋯ → Import** and the file. n8n
+2. **Import the workflows:** open a new workflow, then **⋯ → Import** and the file. n8n
    may ask whether the file comes from an AI tool; choose **Skip**.
 3. **Add the credentials** in the nodes marked in red: one for Postgres, and one of type
    Header Auth with the name `X-Readback-Token` and a long random value.
    - [refund-job.json](../examples/n8n/refund-job.json) is the job.
    - [refund-readback.json](../examples/n8n/refund-readback.json) returns the approved
      ids from the source and the written ids from the destination. It changes nothing.
-4. **Publish both**, so that their production URLs work.
+   - [refund-verdict.json](../examples/n8n/refund-verdict.json) receives the answer. It is
+     optional, see [Send the verdict back](#send-the-verdict-back-to-n8n).
+4. **Publish them**, so that their production URLs work.
 5. **Run the job**, then the check:
 
 ```bash
@@ -62,6 +81,28 @@ raise the alarm. For example, ten minutes after a job that runs at 6:00:
 READBACK_TOKEN=...
 10 6 * * * python /opt/check_refunds.py https://n8n.example.com/webhook/refund-readback || /opt/alert.sh
 ```
+
+## Send the verdict back to n8n
+
+Give the check a second URL and n8n can tell a person:
+
+```bash
+python check_refunds.py https://n8n.example.com/webhook/refund-readback \
+    https://n8n.example.com/webhook/refund-verdict
+```
+
+![The Refund verdict workflow after a failure. It takes the false branch, writes the message and reaches Tell a person.](assets/n8n-verdict.png)
+
+- `success` ends in **All good**.
+- `failure` writes `Refund check failed: R-1042`.
+- `abstained` writes `Refund check could not decide. Look before you rerun anything.`
+
+**Tell a person (replace me)** does nothing on purpose. Put your Slack, email or ticket
+node there and use `{{ $json.text }}` as the message. Do not connect it to the job, or a
+late record gets paid twice.
+
+If n8n is down, this message cannot arrive. The exit code still reports the problem, so
+keep an alarm outside n8n as well.
 
 ## Do not fix it by running the job again
 
@@ -109,8 +150,11 @@ published the workflows in the n8n editor and used Postgres 17:
 | HTTPS with a trusted certificate | the normal answer |
 | the check in cron on Linux | exit code 1 raised the alarm |
 | MySQL 8.4 instead of Postgres, one refund missing | `failure` |
+| verdict sent to n8n: `success`, `failure`, `abstained` | the right branch and message each time |
+| the verdict URL does not exist | the verdict and exit code stay the same |
 
-Not tested: n8n Cloud, and destinations other than Postgres and MySQL.
+Not tested: n8n Cloud, destinations other than Postgres and MySQL, and a real Slack or
+email node after the verdict.
 
 ## Limits
 

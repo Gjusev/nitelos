@@ -354,6 +354,7 @@ def test_n8n_example_decisions_and_workflow_files() -> None:
     ):
         assert str(example.check(approved, written).decision) == decision, written
     assert example.read_back("file:///no/such/readback.json", "token") is None
-    for name in ("refund-job", "refund-readback"):
+    example.send("file:///no/such/verdict", "token", {"decision": "failure"})  # reports, never raises
+    for name in ("refund-job", "refund-readback", "refund-verdict"):
         workflow = json.loads((EXAMPLES / "n8n" / f"{name}.json").read_text(encoding="utf-8"))
         assert workflow["nodes"][0]["parameters"]["authentication"] == "headerAuth"

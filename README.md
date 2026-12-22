@@ -136,6 +136,17 @@ is not `ok`, `decision` is `None`, so a broken check never looks like a failed
 outcome. All codes are in
 [docs/errors-and-abstention.md](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/errors-and-abstention.md).
 
+## Example: an n8n workflow that lost a refund
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Gjusev/nitelos/integration/v0.1/docs/assets/n8n-job-success.png" width="800" alt="An execution in n8n that succeeded. Every node is green. Three items go into the filter Only approved and two come out.">
+</p>
+
+Three refunds go in, two come out, and n8n reports success. One status had a trailing
+space, so the filter dropped it. nitelos reads the table afterwards and answers
+`failure: R-1042`. The [n8n guide](https://github.com/Gjusev/nitelos/blob/integration/v0.1/docs/n8n.md) has the workflows to import and
+sends the verdict back to n8n, so it can tell a person.
+
 ## Do you need this?
 
 **For one workflow, probably not.** A few lines of your own find a missing record:

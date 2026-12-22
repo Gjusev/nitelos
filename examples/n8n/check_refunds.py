@@ -1,7 +1,9 @@
 """Check the result of an n8n workflow from outside n8n.
 
-    python check_refunds.py https://n8n.example.com/webhook/refund-readback
+    python check_refunds.py https://n8n.example.com/webhook/refund-readback \\
+        https://n8n.example.com/webhook/refund-verdict
 
+The second URL is optional: the verdict is sent there, so n8n can tell a person.
 READBACK_TOKEN holds the value of the webhook's X-Readback-Token header. Exit code:
 0 success, 1 failure, 2 abstained or not checked. Run it after the workflow, with
 cron, a CI job or any scheduler.
@@ -91,16 +93,32 @@ def check(approved: list[str], written: list[str]) -> Any:
     return Verifier(trust_bindings=bindings).verify(parse_request(json.dumps(request)))
 
 
+def send(url: str, token: str, verdict: dict[str, Any]) -> None:
+    """Send the verdict to n8n. A failed delivery never changes the verdict."""
+    headers = {"X-Readback-Token": token, "Content-Type": "application/json"}
+    request = urllib.request.Request(url, json.dumps(verdict).encode(), headers)  # noqa: S310
+    try:
+        urllib.request.urlopen(request, timeout=20).close()  # noqa: S310
+    except (OSError, ValueError) as error:
+        print(f"verdict not delivered: {type(error).__name__}")
+
+
 def main() -> int:
-    rows = read_back(sys.argv[1], os.environ.get("READBACK_TOKEN", ""))
+    token = os.environ.get("READBACK_TOKEN", "")
+    rows = read_back(sys.argv[1], token)
+    verdict: dict[str, Any] = {"decision": "abstained", "refuted": []}
     if rows is None:
         print("abstained: no evidence, so no verdict")
-        return 2
-    result = check(*rows)
-    print(result.decision)
-    for criterion in result.criteria:
-        print(f"  {criterion.criterion_id}: {criterion.state}")
-    return {"success": 0, "failure": 1}.get(str(result.decision), 2)
+    else:
+        result = check(*rows)
+        refuted = [c.criterion_id for c in result.criteria if str(c.state) == "refuted"]
+        verdict = {"decision": str(result.decision), "refuted": refuted}
+        print(result.decision)
+        for criterion in result.criteria:
+            print(f"  {criterion.criterion_id}: {criterion.state}")
+    if len(sys.argv) > 2:
+        send(sys.argv[2], token, verdict)
+    return {"success": 0, "failure": 1}.get(verdict["decision"], 2)
 
 
 if __name__ == "__main__":
