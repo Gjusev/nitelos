@@ -43,6 +43,7 @@ KIND_TARGETS: dict[str, str] = {  # kind -> "module:attribute"
     "junit": "nitelos.collect.test_results:COLLECTOR",
     "github": "nitelos.collect.github:COLLECTOR",
     "http": "nitelos.collect.http_json:COLLECTOR",
+    "sqlite": "nitelos.collect.sqlite_rows:COLLECTOR",
 }
 
 

@@ -186,6 +186,45 @@ table above; a non-JSON body or a non-object root is `COLLECTOR_EXCEPTION`.
 v0.2 sends no authentication headers itself; the 401 mapping exists for
 hosts fronting the URL with their own transport that adds credentials.
 
+## The SQLite read-back collector (kind `sqlite`)
+
+`SqliteCollector` reads the records a workflow should have written and says
+explicitly whether each one is there. That matters because a missing pointer
+never refutes a criterion: a record that is absent from ordinary evidence
+abstains with `MISSING_VALUE`. Here absence is a value, `count: 0`, and a
+criterion can fail on it.
+
+```json
+{
+  "evidence_id": "readback",
+  "checkpoint_id": "after-run",
+  "subject": {"table": "orders"},
+  "database": "/data/target.sqlite",
+  "table": "orders",
+  "key_column": "id",
+  "keys": ["A", "B"],
+  "columns": ["amount", "revision"],
+  "where": {"run_id": "r1"}
+}
+```
+
+| Pointer | Meaning | Typical criterion |
+|---|---|---|
+| `/sqlite/records/A/count` | rows with key `A` | equals 1: not missing, not duplicated |
+| `/sqlite/records/A/fields/amount` | the value; only when `count` is 1 | equals the approved value |
+| `/sqlite/unexpected_count` | rows whose key is not in `keys`, null keys included | equals 0 |
+| `/sqlite/row_count` | all rows matching `where` | equals the source count |
+
+A database that cannot be read is `COLLECTOR_UNAVAILABLE` and abstains, so it is
+never confused with an empty table. The file is opened read-only, table and
+column names are checked before use, values are bound parameters, and all queries
+share one read transaction. At most 100 keys and 32 columns. A BLOB in a
+requested column is `COLLECTOR_CONFIG_INVALID`. A key or column whose name matches
+the secret pattern is redacted, so its criterion abstains.
+
+The collector compares against the keys you give it. If that list comes from the
+workflow you are checking, it proves nothing: take it from the source.
+
 ## The debug CLI
 
 ```
