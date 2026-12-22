@@ -38,6 +38,11 @@ the evidence, and calls the verifier.
 Loop guard: while `stop_hook_active` is set, the same failed verification is
 blocked only once per session; a repeat becomes a warning and the stop passes.
 
+The hooks do nothing in projects without `.nitelos/criteria.json` or
+`.nitelos/criteria.yaml`, so the plugin can stay enabled everywhere. If the
+criteria file exists but no interpreter can run nitelos, the Stop hook shows the
+install command and the stop passes.
+
 ## Empty collector results
 
 A collector that returns nothing (no report files matched, or every file was

@@ -10,8 +10,7 @@ blocks the session.
 Run:
 
 ```bash
-NITELOS_HOOK_ROLE=check NITELOS_HOOK_STATE_DIR="$(mktemp -d)" \
-  "${NITELOS_PYTHON:-python3}" -m nitelos.claude_code
+bash "${CLAUDE_PLUGIN_ROOT}/hooks/nitelos-hook.sh" check
 ```
 
 Show the output to the user and, when the outcome is undecided, explain which
