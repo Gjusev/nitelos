@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>nitelos: the missing refund (22 s)</title>
+    <script src="/assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Archivo"; src: url("/assets/fonts/Archivo-VF.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
+      @font-face { font-family: "Martian Mono"; src: url("/assets/fonts/MartianMono-VF.ttf") format("truetype"); font-weight: 100 800; }
+      :root { --ground: #101318; --panel: #171b22; --ink: #f4f1e9; --muted: #8a93a3; --line: #59616f; --evidence: #79bfff; --success: #95d8ac; --refuted: #ff877a; --abstained: #f0c878; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); }
+      .clip, .field { position: absolute; inset: 0; overflow: hidden; }
+      .abs { position: absolute; white-space: nowrap; line-height: 1; }
+      .mono { font-family: "Martian Mono"; font-variation-settings: "wdth" 100, "wght" 450; }
+      .claim { font-family: Archivo; font-variation-settings: "wdth" 62, "wght" 800; letter-spacing: -0.02em; }
+      .wide { font-family: Archivo; font-variation-settings: "wdth" 125, "wght" 700; letter-spacing: -0.03em; }
+      .title { font-family: Archivo; font-variation-settings: "wdth" 112, "wght" 650; letter-spacing: -0.02em; font-size: 76px; left: 120px; top: 178px; }
+      .dark { color: var(--ground); }
+      .row { position: absolute; left: 1180px; width: 620px; height: 190px; box-sizing: border-box; background: var(--panel); border: 3px solid var(--line); border-radius: 6px; }
+      .row.gap { background: none; border: 4px dashed var(--refuted); }
+      .row .id { left: 36px; top: 62px; font-size: 62px; }
+      .row .n { right: 40px; top: 40px; font-size: 108px; }
+      .sq { position: absolute; left: 640px; width: 36px; height: 36px; background: var(--evidence); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="refund" data-start="0" data-width="1920" data-height="1080" data-duration="22">
+      <section id="check" class="clip" data-start="0" data-duration="8.8" data-track-index="1">
+        <div id="t1" class="abs title" data-layout-allow-overlap>You say what must be there</div>
+        <div id="t2" class="abs title" data-layout-allow-overlap>nitelos reads what is there</div>
+        <div id="l1" class="abs mono" style="left: 120px; top: 292px; font-size: 30px; color: var(--muted)">approved refunds</div>
+        <div id="l2" class="abs mono" style="left: 1180px; top: 292px; font-size: 30px; color: var(--muted)">in the database</div>
+        <div id="l3" class="abs mono" style="right: 120px; top: 292px; font-size: 30px; color: var(--muted)">rows</div>
+        <div id="a1" class="abs mono" style="left: 120px; top: 389px; font-size: 92px">R-1041</div>
+        <div id="a2" class="abs mono" style="left: 120px; top: 599px; font-size: 92px">R-1042</div>
+        <div id="a3" class="abs mono" style="left: 120px; top: 809px; font-size: 92px">R-1043</div>
+        <svg class="abs" width="1920" height="1080" viewBox="0 0 1920 1080" style="left: 0; top: 0" fill="none" stroke="#79bfff" stroke-width="6">
+          <path id="w1" d="M658 435 H1180" /><path id="w2" d="M658 645 H1180" /><path id="w3" d="M658 855 H1180" />
+        </svg>
+        <div id="s1" class="sq" style="top: 417px"></div>
+        <div id="s2" class="sq" style="top: 627px"></div>
+        <div id="s3" class="sq" style="top: 837px"></div>
+        <div id="r1" class="row" style="top: 340px"><div class="abs mono id">R-1041</div><div class="abs mono n">1</div></div>
+        <div id="r2" class="row gap" style="top: 550px"><div id="n2" class="abs mono n" style="color: var(--refuted)">0</div></div>
+        <div id="r3" class="row" style="top: 760px"><div class="abs mono id">R-1043</div><div class="abs mono n">1</div></div>
+        <div id="note" class="abs mono" style="left: 120px; top: 1000px; font-size: 28px; color: var(--muted)">synthetic example, real output</div>
+      </section>
+
+      <!-- the claim covers everything, then lifts like a shutter; its lower edge stays as the job's status bar -->
+      <section id="claim" class="clip" data-start="0" data-duration="8.8" data-track-index="2">
+        <div id="shutter" class="field" data-layout-allow-overflow style="background: var(--success)">
+          <div id="claim-word" data-layout-allow-overflow class="abs claim dark" style="left: 104px; top: 130px; font-size: 660px">success</div>
+          <div id="claim-job" class="abs mono dark" style="left: 120px; top: 991px; font-size: 48px">refund job: success</div>
+        </div>
+      </section>
+
+      <section id="v-fail" class="clip" data-start="8.3" data-duration="4.4" data-track-index="3">
+        <div id="f-fail" class="field" style="background: var(--refuted)">
+          <div id="w-fail" class="abs wide dark" style="left: 108px; top: 300px; font-size: 380px">failure</div>
+          <div id="d-fail" class="abs mono dark" style="left: 120px; top: 760px; font-size: 64px">R-1042: expected 1, found 0</div>
+        </div>
+      </section>
+      <section id="v-ok" class="clip" data-start="11.6" data-duration="3.2" data-track-index="4">
+        <div id="f-ok" class="field" style="background: var(--success)">
+          <div id="w-ok" class="abs wide dark" style="left: 108px; top: 315px; font-size: 345px">success</div>
+          <div id="d-ok" class="abs mono dark" style="left: 120px; top: 760px; font-size: 64px">only when all three are there</div>
+        </div>
+      </section>
+      <section id="v-abs" class="clip" data-start="13.8" data-duration="4" data-track-index="5">
+        <div id="f-abs" class="field" style="background: var(--abstained)">
+          <div id="w-abs" class="abs wide dark" style="left: 108px; top: 330px; font-size: 300px">abstained</div>
+          <div id="d-abs" class="abs mono dark" style="left: 120px; top: 760px; font-size: 64px">when it can't read the database</div>
+        </div>
+      </section>
+
+      <!-- the last field shrinks into the evidence square that completes the n -->
+      <section id="close" class="clip" data-start="17" data-duration="5" data-track-index="6">
+        <div id="close-ground" class="field" style="background: var(--ground)"></div>
+        <img id="wordmark" src="/assets/svg/nitelos-wordmark-dark-open.svg" alt="nitelos" class="abs" style="left: 310px; top: 290px; width: 1300px" />
+        <div id="dock" class="field" style="background: var(--evidence)"></div>
+        <div id="tagline" class="abs" style="left: 0; width: 1920px; top: 660px; text-align: center; font-family: Archivo; font-variation-settings: 'wdth' 112, 'wght' 550; font-size: 64px">Verify the outcome, not the attempt.</div>
+        <div id="install" class="abs mono" style="left: 0; width: 1920px; top: 790px; text-align: center; font-size: 46px; color: var(--evidence)">pip install nitelos</div>
+        <div id="facts" class="abs mono" style="left: 0; width: 1920px; top: 890px; text-align: center; font-size: 30px; color: var(--muted)">open source, no model calls</div>
+      </section>
+
+      <audio id="music" src="/assets/audio/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3" data-start="0" data-duration="22" data-track-index="10" data-volume="0.85"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.85},{"t":20.6,"v":0.85},{"t":22,"v":0}]}]}'></audio>
+      <audio id="x1" src="/assets/audio/sfx/impactSoft_heavy_003.ogg" data-start="0.02" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="x2" src="/assets/audio/sfx/card-slide-1.ogg" data-start="2.1" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="x3" src="/assets/audio/sfx/click_003.ogg" data-start="6.24" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="x4" src="/assets/audio/sfx/impactSoft_medium_002.ogg" data-start="6.92" data-track-index="14" data-volume="0.6"></audio>
+      <audio id="x5" src="/assets/audio/sfx/click_003.ogg" data-start="7.64" data-track-index="15" data-volume="0.45"></audio>
+      <audio id="x6" src="/assets/audio/sfx/impactSoft_heavy_003.ogg" data-start="8.7" data-track-index="16" data-volume="0.6"></audio>
+      <audio id="x7" src="/assets/audio/sfx/card-slide-1.ogg" data-start="11.9" data-track-index="17" data-volume="0.45"></audio>
+      <audio id="x8" src="/assets/audio/sfx/card-slide-1.ogg" data-start="14.1" data-track-index="18" data-volume="0.45"></audio>
+      <audio id="x9" src="/assets/audio/sfx/impactBell_heavy_000.ogg" data-start="17.95" data-track-index="19" data-volume="0.55"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ARRIVE = "expo.out";
+      const MOVE = "power3.inOut";
+      // beats of vol-12 (109.96 BPM): 0.01 + k * 0.5457 s
+      const appear = (id, t) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+      const wire = (id) => { const p = document.querySelector(id); const n = p.getTotalLength(); p.style.strokeDasharray = n; p.style.strokeDashoffset = n; };
+      ["#w1", "#w2", "#w3"].forEach(wire);
+
+      // 1. the claim
+      tl.fromTo("#claim-word", { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.5, ease: ARRIVE }, 0);
+      // 2. the shutter lifts
+      tl.fromTo("#shutter", { y: 0 }, { y: -950, duration: 0.6, ease: MOVE }, 2.0);
+      tl.fromTo("#t1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 2.6);
+      appear("#l1", 2.74);
+      appear("#note", 2.74);
+      ["#a1", "#a2", "#a3"].forEach((id, i) => tl.fromTo(id, { x: -760 }, { x: 0, duration: 0.5, ease: ARRIVE }, 2.9 + i * 0.273));
+      // 3. nitelos reads the destination
+      tl.to("#t1", { opacity: 0, duration: 0.12 }, 4.8);
+      tl.fromTo("#t2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 4.92);
+      appear("#l2", 5.2);
+      appear("#l3", 5.2);
+      ["#s1", "#s2", "#s3"].forEach((id, i) => appear(id, 5.3 + i * 0.1));
+      const read = (n, t, d) => {
+        tl.to("#w" + n, { strokeDashoffset: 0, duration: d, ease: "none" }, t);
+        tl.fromTo("#s" + n, { x: 0 }, { x: 504, duration: d, ease: "none" }, t);
+      };
+      read(1, 5.92, 0.32);
+      tl.fromTo("#r1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: ARRIVE }, 6.24);
+      read(2, 6.6, 0.32);
+      tl.fromTo("#r2", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 6.92); // stops dead: nothing to open
+      tl.fromTo("#n2", { scale: 1.5, transformOrigin: "100% 50%" }, { scale: 1, duration: 0.35, ease: ARRIVE }, 6.92);
+      read(3, 7.36, 0.28);
+      tl.fromTo("#r3", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: ARRIVE }, 7.64);
+      // 4. the gap becomes the verdict
+      tl.fromTo("#f-fail", { clipPath: "inset(550px 120px 340px 1180px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.4, ease: "power3.in" }, 8.34);
+      tl.fromTo("#w-fail", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power2.out" }, 8.74);
+      appear("#d-fail", 9.29);
+      // 5. the other two answers
+      tl.fromTo("#f-ok", { clipPath: "inset(0px 1920px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.4, ease: MOVE }, 11.8);
+      tl.fromTo("#w-ok", { x: -500 }, { x: 0, duration: 0.55, ease: ARRIVE }, 11.95);
+      appear("#d-ok", 12.4);
+      tl.fromTo("#f-abs", { clipPath: "inset(1080px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.4, ease: MOVE }, 14.0);
+      tl.fromTo("#w-abs", { y: 400 }, { y: 0, duration: 0.55, ease: ARRIVE }, 14.15);
+      appear("#d-abs", 14.65);
+      // 6. close: 1300 px wordmark, square geometry scaled from the explainer (1100 px at 410,330)
+      tl.fromTo("#close", { opacity: 0 }, { opacity: 1, duration: 0.001 }, 17.0);
+      tl.fromTo("#dock", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(488.3px 1390.4px 542.2px 490.1px)", duration: 0.75, ease: "power3.inOut" }, 17.2);
+      tl.fromTo("#dock", { backgroundColor: "#f0c878" }, { backgroundColor: "#79bfff", duration: 0.02, ease: "none" }, 17.93);
+      tl.to("#w-abs, #d-abs", { opacity: 0, duration: 0.1 }, 16.95);
+      tl.fromTo("#wordmark", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.out" }, 17.75);
+      tl.fromTo("#tagline", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 18.56);
+      tl.fromTo("#install", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(19)" }, 19.1);
+      appear("#facts", 19.66);
+      tl.set({}, {}, 22);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["refund"] = tl;
+    </script>
+  </body>
+</html>

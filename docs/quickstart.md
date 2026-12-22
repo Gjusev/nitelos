@@ -81,6 +81,10 @@ reason_codes:     ['ALL_CRITERIA_SUPPORTED']
 
 The same script is [examples/quickstart.py](../examples/quickstart.py).
 
+`parse_request` turns the JSON into a `VerificationRequest` and rejects anything
+malformed. A plain `Verifier()` uses the strict `VerificationPolicy`, which allows no
+model inference.
+
 ## Change one value, watch the decision move
 
 Set `"validation_error": True` in the observation (and keep the digest line, which

@@ -1,6 +1,6 @@
 # MCP server (extra `mcp`)
 
-[nitelos.integrations.mcp_server](https://github.com/Gjusev/nitelos/blob/main/src/nitelos/integrations/mcp_server.py)
+[nitelos.integrations.mcp_server](https://github.com/Gjusev/nitelos/blob/integration/v0.1/src/nitelos/integrations/mcp_server.py)
 exposes nitelos over the Model Context Protocol on stdio, for hosts that
 want an agent to trigger verification without embedding the SDK.
 

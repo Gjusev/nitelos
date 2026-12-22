@@ -1,6 +1,6 @@
 # DeepEval metric (extra `deepeval`)
 
-[nitelos.integrations.deepeval_metric](https://github.com/Gjusev/nitelos/blob/main/src/nitelos/integrations/deepeval_metric.py)
+[nitelos.integrations.deepeval_metric](https://github.com/Gjusev/nitelos/blob/integration/v0.1/src/nitelos/integrations/deepeval_metric.py)
 wraps one nitelos verification as a deterministic DeepEval metric:
 `NitelosOutcomeMetric`. The outcome comes from a provider closure you
 supply (typically: run collectors, build the request, verify); the DeepEval

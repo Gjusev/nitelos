@@ -1,0 +1,20 @@
+refund job: success
+
+one missing
+decision: failure
+  R-1041: expected 1, found 1 (supported)
+  R-1042: expected 1, found 0 (refuted)
+  R-1043: expected 1, found 1 (supported)
+
+all there
+decision: success
+  R-1041: expected 1, found 1 (supported)
+  R-1042: expected 1, found 1 (supported)
+  R-1043: expected 1, found 1 (supported)
+
+database unreadable
+decision: abstained
+  COLLECTOR_UNAVAILABLE
+  R-1041: expected 1, found nothing (unknown)
+  R-1042: expected 1, found nothing (unknown)
+  R-1043: expected 1, found nothing (unknown)

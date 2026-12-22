@@ -321,3 +321,22 @@ def test_ex_langgraph_verify_node_routes_on_decision() -> None:
 
 def test_ex_mcp_server_demo_drives_the_tools() -> None:
     _run_gated_example("mcp_server_demo", "agent config rejected: True")
+
+
+def test_ex_sqlite_missing_refund_gives_the_three_decisions() -> None:
+    decisions = [str(r.decision) for r in _load_example("sqlite_missing_refund").run()]
+    assert decisions == ["failure", "success", "abstained"]
+
+
+def test_readme_program_prints_what_the_readme_says(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    program = readme.split("```python\n", 1)[1].split("```", 1)[0]
+    printed = readme.split("```text\n", 1)[1].split("```", 1)[0]
+    proc = subprocess.run(
+        [sys.executable, "-c", program], check=False, capture_output=True, text=True, cwd=tmp_path
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == printed

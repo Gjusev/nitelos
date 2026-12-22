@@ -1,6 +1,6 @@
 # Pre-action gate (extra `gate`), an experimental research port
 
-[nitelos.gate](https://github.com/Gjusev/nitelos/blob/main/src/nitelos/gate.py)
+[nitelos.gate](https://github.com/Gjusev/nitelos/blob/integration/v0.1/src/nitelos/gate.py)
 answers the "before" question: should the agent act, or ask a human first?
 It is a port of the decision math of the maintainer's `gate-calibrated`
 repository (MIT, copyright 2026 Gjusev), relicensed to Apache-2.0 by the

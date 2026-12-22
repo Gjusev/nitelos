@@ -3,8 +3,7 @@
 Nitelos targets Python 3.12 and 3.13. The core needs only pydantic and pillow;
 everything else is an opt-in extra.
 
-nitelos is published on PyPI ([pypi.org/project/nitelos](https://pypi.org/project/nitelos/),
-0.1.0 at the time of writing), so the commands below install the released
+nitelos is published on PyPI ([pypi.org/project/nitelos](https://pypi.org/project/nitelos/)), so the commands below install the released
 package. To work on the source instead, see [From a checkout](#from-a-checkout).
 
 ## Core (deterministic verification)
@@ -49,7 +48,7 @@ smoke run exists. Weights are never bundled: provision the model directory
 yourself (per-file SHA-256 manifest required; see
 [backends.md](backends.md)) and point `NITELOS_MODEL_DIR` at it.
 
-## The v0.2 integration extras
+## The integration extras
 
 Each extra installs one integration's dependency; all of them load lazily
 and importing `nitelos` never pulls them in.
@@ -63,9 +62,11 @@ and importing `nitelos` never pulls them in.
 | `nitelos[mcp]` | the mcp package | [mcp.md](mcp.md) |
 | `nitelos[langgraph]` | langgraph 1.x | [langgraph.md](langgraph.md) |
 | `nitelos[playwright]` | nothing beyond core (Playwright itself is the caller's dependency) | [collectors.md](collectors.md#the-playwright-page-state-helper-nitelosplaywright-nit-022) |
+| `nitelos[hooks]` | PyYAML | [hooks.md](hooks.md) |
+| `nitelos[langfuse]` | the Langfuse SDK | [langfuse.md](langfuse.md) |
 | `nitelos[gate]` | numpy (the pre-action gate's calibrators) | [gate.md](gate.md) |
 
-The `git`, `junit`, `github` and `http` collectors are stdlib-only and need
+The `git`, `junit`, `github`, `http` and `sqlite` collectors are stdlib-only and need
 no extra beyond core ([collectors.md](collectors.md)).
 
 There is no `all` extra by design: it would pull GPU stacks into core users.

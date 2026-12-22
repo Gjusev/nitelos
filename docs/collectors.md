@@ -2,10 +2,19 @@
 
 A collector wraps one evidence source — a local `git` repository, a JUnit
 report, an HTTP endpoint — behind a single interface, so the verifier never
-cares where evidence came from. This page is the contract (plan section F1,
-NIT-017; ADR-014/015). The framework lives in `nitelos.collect` (stdlib only,
-imported only when you use it) and ships with no built-in kinds yet: git and
-JUnit arrive with the next tasks.
+cares where evidence came from.
+
+| Kind | Reads | Section |
+|---|---|---|
+| `sqlite` | records in a table: missing, duplicated, unexpected | [SQLite](#the-sqlite-read-back-collector-kind-sqlite) |
+| `http` | values in a JSON document behind an `https` URL | [HTTP JSON](#the-http-json-collector-niteloshttp-nit-021) |
+| `junit` | JUnit XML test reports | [Claude Code plugin](claude-code.md) shows it in use |
+| `git` | commit, branch and working tree state | [git](#the-git-collector-nitelosgit-nit-018) |
+| `github` | the state and checks of a pull request | [GitHub](#the-shared-get-transport-and-the-github-collector-nitelosgithub-nit-020) |
+
+They need no extra. The rest of this page is the contract they all follow, and how
+to write your own. The framework lives in `nitelos.collect` and is imported only when
+you use it.
 
 ## The contract
 

@@ -60,7 +60,7 @@
       "poster_frame_s": 17.6, "poster": "stills/nitelos-explainer-poster.jpg",
       "bytes": 4699940,
       "hosted": "https://huggingface.co/datasets/Gjusev/nitelos-launch (public, uploaded 2026-10-20)",
-      "readme_preview": "../../docs/assets/nitelos-film-preview.gif (0.05 to 21.25 s, 800 px, 10 fps, 96 colours, 3548432 bytes), links to the hosted MP4",
+      "readme_preview": "removed 2026-12-22, was ../../docs/assets/nitelos-film-preview.gif (0.05 to 21.25 s, 800 px, 10 fps, 96 colours, 3548432 bytes), links to the hosted MP4",
       "technique": "one oversized world canvas traversed by a virtual camera with speed blur on each move; word-by-word masked headlines; models burst out of the agent (hyperframes-animation: spatial-pan-stations, viewport-change, constellation-hub, center-outward-expansion, adapted to the brand's no-bounce motion); every step lands on the music's beat grid",
       "render": "tools/stage.sh explainer.html render --quality delivery --output \"$(pwd -W)/renders/nitelos-explainer-28s.raw.mp4\" && tools/master.sh renders/nitelos-explainer-28s.raw.mp4 renders/nitelos-explainer-28s.mp4 17.6 stills/nitelos-explainer-poster.jpg"
     },

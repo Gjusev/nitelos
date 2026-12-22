@@ -1,6 +1,6 @@
 # LangGraph node (extra `langgraph`)
 
-[nitelos.integrations.langgraph_node](https://github.com/Gjusev/nitelos/blob/main/src/nitelos/integrations/langgraph_node.py)
+[nitelos.integrations.langgraph_node](https://github.com/Gjusev/nitelos/blob/integration/v0.1/src/nitelos/integrations/langgraph_node.py)
 provides `verify_outcome_node`, a node factory that verifies an outcome and
 writes a `NitelosVerification` into graph state under the `nitelos` key.
 Criteria are host-authored v0.1 documents; the evidence provider callable

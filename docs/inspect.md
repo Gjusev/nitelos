@@ -1,6 +1,6 @@
 # Inspect AI scorer (extra `inspect`)
 
-[nitelos.integrations.inspect_scorer](https://github.com/Gjusev/nitelos/blob/main/src/nitelos/integrations/inspect_scorer.py)
+[nitelos.integrations.inspect_scorer](https://github.com/Gjusev/nitelos/blob/integration/v0.1/src/nitelos/integrations/inspect_scorer.py)
 turns one nitelos verification into an Inspect AI
 [Score](https://inspect.aisi.org.uk/scorers.html). The truth comes from
 evidence the task's solver and tools captured, never from the target string.

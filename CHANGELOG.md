@@ -6,6 +6,12 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- README rewritten around one runnable example, with a new silent animation. The
+  Langfuse and hook guides moved to `docs/langfuse.md` and `docs/hooks.md`. Links to
+  a `main` branch that does not exist are fixed.
+
 ## [0.4.0] - 2026-12-22
 
 ### Added
